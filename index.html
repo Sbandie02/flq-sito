@@ -420,14 +420,14 @@ body.pannello-mode input[type=text],body.pannello-mode input[type=search],body.p
 body.pannello-mode #cur,body.pannello-mode #cur-ring{display:none!important;}
 body.pannello-mode .page.active{animation:none!important;}
 body.pannello-mode a.pn-stat:hover,body.pannello-mode .pn-quick:hover{transform:none;}
-@media(min-width:761px){
+@media(min-width:1025px){
   html:has(body.pannello-mode){overflow:hidden;}
   body.pannello-mode{height:100vh;overflow:hidden;}
   body.pannello-mode #pg-vetrine.active{display:flex!important;flex-direction:column;height:100vh;}
   body.pannello-mode .pn-hd{flex:none;}
   body.pannello-mode .pn-layout{flex:1 1 auto;min-height:0;flex-wrap:nowrap;}
   body.pannello-mode .pn-side{flex:0 0 264px!important;width:264px;min-height:0!important;height:100%;overflow-y:auto;overscroll-behavior:contain;}
-  body.pannello-mode .pn-layout .vd-wrap{flex:1 1 auto;min-width:0;height:100%;overflow-y:auto;overscroll-behavior:contain;max-width:none!important;margin:0;padding:28px max(32px,calc((100% - 1240px)/2)) 48px;}
+  body.pannello-mode .pn-layout .vd-wrap{flex:1 1 auto;min-width:0;height:100%;overflow-y:auto;overscroll-behavior:contain;max-width:none!important;margin:0;padding:28px max(36px,calc((100vw - 264px - 1560px)/2)) 48px;}
 }
 body.pannello-mode .pn-pagehd h1{font-size:40px;margin-bottom:4px;}
 body.pannello-mode .pn-pagehd{margin-bottom:18px;}
@@ -487,7 +487,7 @@ body.pannello-mode .pn-stab{box-shadow:none;border:0;}
 .pn-fermo strong{display:block;font:400 13.5px/1.25 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .pn-fermo small{color:#6E5560;font-size:12px;}
 .pn-fermo .pn-price-btn{margin:0;min-height:32px;}
-@media(min-width:761px) and (max-height:860px){
+@media(min-width:1025px) and (max-height:860px){
   body.pannello-mode .pn-layout .vd-wrap{padding-top:18px;padding-bottom:20px;}
   .pn-dash{gap:10px;}
   body.pannello-mode .pn-dash-hero{padding:14px 22px;}
@@ -563,6 +563,43 @@ body.pannello-mode .pn-brand{align-items:center;}body.pannello-mode .pn-logo img
   .vd-modal input,.vd-modal select,.vd-modal textarea,body.pannello-mode input,body.pannello-mode select,body.pannello-mode textarea{font-size:16px!important;}
   .vd-modal .vd-actions .btn,.vd-modal .vd-actions button{flex:1;min-height:46px;}
   body.pannello-mode .vd-timeline{overflow-x:auto;}
+}
+
+/* ── PANNELLO: menu a comparsa (hamburger) sotto i 1024px ── */
+.pn-burger,.pn-scrim,.pn-side-x{display:none;}
+@media(max-width:1024px){
+  body.pannello-mode{padding-bottom:0!important;}
+  body.pannello-mode #pg-vetrine{transform:none!important;animation:none!important;}
+  body.pannello-mode .pn-hd{position:sticky;top:0;z-index:950;}
+  body.pannello-mode .pn-hd-in{flex-wrap:nowrap;gap:12px;padding:12px 18px;}
+  body.pannello-mode .pn-brand{flex:1 1 auto;min-width:0;}
+  .pn-burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;flex:none;width:44px;height:44px;padding:0 11px;border:1px solid rgba(217,180,74,.35);border-radius:12px;background:rgba(255,255,255,.04);cursor:pointer;}
+  .pn-burger i{display:block;height:2px;border-radius:2px;background:#D9B44A;transition:transform .25s,opacity .2s;}
+  body.pnm-open .pn-burger i:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  body.pnm-open .pn-burger i:nth-child(2){opacity:0;}
+  body.pnm-open .pn-burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  body.pannello-mode .pn-layout{display:block;max-width:none;}
+  body.pannello-mode .pn-layout .vd-wrap{max-width:none;margin:0;padding:22px 18px 48px;}
+  body.pannello-mode .pn-side{position:fixed;top:0;left:0;bottom:0;right:auto;z-index:1001;width:min(300px,84vw);min-height:0;height:100%;
+    display:flex;flex-direction:column;justify-content:flex-start;gap:2px;overflow-y:auto;overscroll-behavior:contain;
+    padding:22px 14px calc(28px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#1C1218 0%,#24151C 100%);
+    border:0;border-right:1px solid rgba(217,180,74,.25);box-shadow:12px 0 40px rgba(0,0,0,.35);backdrop-filter:none;-webkit-backdrop-filter:none;
+    transform:translateX(-105%);transition:transform .28s ease;visibility:hidden;}
+  body.pnm-open .pn-side{transform:none;visibility:visible;}
+  body.pannello-mode .pn-side::after{display:none;}
+  body.pannello-mode .pn-sg{display:block;}
+  body.pannello-mode .pn-si,body.pannello-mode .pn-si.pn-lock{display:flex;flex:none;flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;min-height:48px;padding:0 14px;border:0;border-radius:12px;background:none;box-shadow:none;color:rgba(255,255,255,.78);white-space:normal;}
+  body.pannello-mode .pn-si.on{background:rgba(217,180,74,.12);color:#fff;}
+  body.pannello-mode .pn-si .pn-on{display:inline-block;margin-left:auto;}
+  body.pannello-mode .pn-si span{font-size:15px;line-height:1.25;}
+  body.pannello-mode .pn-si span::after{content:none;}
+  body.pannello-mode .pn-si.pn-lock span{flex:1;}
+  .pn-scrim{position:fixed;inset:0;z-index:1000;background:rgba(10,6,8,.5);opacity:0;pointer-events:none;transition:opacity .25s;display:block;}
+  body.pnm-open .pn-scrim{opacity:1;pointer-events:auto;}
+  body.pnm-open{overflow:hidden;}
+}
+@media(max-width:1024px) and (min-width:761px){
+  body.pannello-mode .pn-layout .vd-wrap{padding:26px 28px 56px;}
 }
 
 .vd-m-box h3{font:400 26px/1.2 var(--serif);font-style:italic;margin:0 0 14px;color:var(--text);}
@@ -2097,7 +2134,7 @@ body.solid-nav .ham span{background:var(--text)!important;}
 <div class="page" id="pg-vetrine">
   <header class="pn-hd">
     <div class="pn-hd-in">
-      <div class="pn-brand"><a href="#/panoramica" onclick="nav('panoramica', event)" class="pn-logo">First Luxury Queen</a><span class="pn-tag">Pannello di controllo</span></div>
+      <button class="pn-burger" type="button" aria-label="Apri il menu" aria-controls="pnSide" aria-expanded="false" onclick="_pnMenu()"><i></i><i></i><i></i></button><div class="pn-brand"><a href="#/panoramica" onclick="nav('panoramica', event)" class="pn-logo">First Luxury Queen</a><span class="pn-tag">Pannello di controllo</span></div>
       <div class="pn-user">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
         <span id="pnWho">Accesso sicuro</span>
@@ -2107,7 +2144,7 @@ body.solid-nav .ham span{background:var(--text)!important;}
     </div>
   </header>
   <div class="pn-layout">
-    <div class="pn-side" id="pnSide" role="navigation" aria-label="Sezioni del pannello"></div>
+    <div class="pn-side" id="pnSide" role="navigation" aria-label="Sezioni del pannello"></div><div class="pn-scrim" onclick="_pnMenu(false)"></div>
     <div class="vd-wrap" id="vdBody"></div>
   </div>
 </div>
@@ -4195,7 +4232,15 @@ const PN_MODULI = [
 ];
 function _pnIco(d, sz){ return '<svg width="' + (sz||18) + '" height="' + (sz||18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; }
 const _PN_LOCK = 'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3';
+function _pnMenu(open){
+  const b = document.body, on = open === undefined ? !b.classList.contains('pnm-open') : !!open;
+  b.classList.toggle('pnm-open', on);
+  const btn = document.querySelector('.pn-burger'); if (btn) { btn.setAttribute('aria-expanded', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? 'Chiudi il menu' : 'Apri il menu'); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('pnm-open')) _pnMenu(false); });
+window.addEventListener('resize', () => { if (window.innerWidth > 1024 && document.body.classList.contains('pnm-open')) _pnMenu(false); });
 function _pnSide(page){
+  _pnMenu(false);
   const el = document.getElementById('pnSide'); if (!el) return;
   const it = (pg, label, ic, extra) => '<a class="pn-si' + (page === pg ? ' on' : '') + '" href="#/' + pg + '" onclick="nav(\'' + pg + '\', event)"' + (page === pg ? ' aria-current="page"' : '') + '>' + _pnIco(ic) + '<span data-s="' + label.split(' ')[0] + '">' + label + '</span>' + (extra || '') + '</a>';
   el.innerHTML =
@@ -4209,6 +4254,7 @@ function _pnSide(page){
     it('pacchetti', 'Pacchetti e prezzi', 'M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7C10 3 7 3 7 5s5 2 5 2 5 0 5-2-3-2-5 2');
 }
 function _pnModulo(id){
+  _pnMenu(false);
   const m = PN_MODULI.find(x => x.id === id); if (!m) return;
   _vCloseModal();
   const d = document.createElement('div'); d.id = 'vdModal'; d.className = 'vd-modal';
