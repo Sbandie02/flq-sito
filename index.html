@@ -420,14 +420,14 @@ body.pannello-mode input[type=text],body.pannello-mode input[type=search],body.p
 body.pannello-mode #cur,body.pannello-mode #cur-ring{display:none!important;}
 body.pannello-mode .page.active{animation:none!important;}
 body.pannello-mode a.pn-stat:hover,body.pannello-mode .pn-quick:hover{transform:none;}
-@media(min-width:761px){
+@media(min-width:1025px){
   html:has(body.pannello-mode){overflow:hidden;}
   body.pannello-mode{height:100vh;overflow:hidden;}
   body.pannello-mode #pg-vetrine.active{display:flex!important;flex-direction:column;height:100vh;}
   body.pannello-mode .pn-hd{flex:none;}
   body.pannello-mode .pn-layout{flex:1 1 auto;min-height:0;flex-wrap:nowrap;}
   body.pannello-mode .pn-side{flex:0 0 264px!important;width:264px;min-height:0!important;height:100%;overflow-y:auto;overscroll-behavior:contain;}
-  body.pannello-mode .pn-layout .vd-wrap{flex:1 1 auto;min-width:0;height:100%;overflow-y:auto;overscroll-behavior:contain;max-width:none!important;margin:0;padding:28px max(32px,calc((100% - 1240px)/2)) 48px;}
+  body.pannello-mode .pn-layout .vd-wrap{flex:1 1 auto;min-width:0;height:100%;overflow-y:auto;overscroll-behavior:contain;max-width:none!important;margin:0;padding:28px max(36px,calc((100vw - 264px - 1560px)/2)) 48px;}
 }
 body.pannello-mode .pn-pagehd h1{font-size:40px;margin-bottom:4px;}
 body.pannello-mode .pn-pagehd{margin-bottom:18px;}
@@ -487,7 +487,7 @@ body.pannello-mode .pn-stab{box-shadow:none;border:0;}
 .pn-fermo strong{display:block;font:400 13.5px/1.25 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .pn-fermo small{color:#6E5560;font-size:12px;}
 .pn-fermo .pn-price-btn{margin:0;min-height:32px;}
-@media(min-width:761px) and (max-height:860px){
+@media(min-width:1025px) and (max-height:860px){
   body.pannello-mode .pn-layout .vd-wrap{padding-top:18px;padding-bottom:20px;}
   .pn-dash{gap:10px;}
   body.pannello-mode .pn-dash-hero{padding:14px 22px;}
@@ -563,6 +563,43 @@ body.pannello-mode .pn-brand{align-items:center;}body.pannello-mode .pn-logo img
   .vd-modal input,.vd-modal select,.vd-modal textarea,body.pannello-mode input,body.pannello-mode select,body.pannello-mode textarea{font-size:16px!important;}
   .vd-modal .vd-actions .btn,.vd-modal .vd-actions button{flex:1;min-height:46px;}
   body.pannello-mode .vd-timeline{overflow-x:auto;}
+}
+
+/* ── PANNELLO: menu a comparsa (hamburger) sotto i 1024px ── */
+.pn-burger,.pn-scrim,.pn-side-x{display:none;}
+@media(max-width:1024px){
+  body.pannello-mode{padding-bottom:0!important;}
+  body.pannello-mode #pg-vetrine{transform:none!important;animation:none!important;}
+  body.pannello-mode .pn-hd{position:sticky;top:0;z-index:950;}
+  body.pannello-mode .pn-hd-in{flex-wrap:nowrap;gap:12px;padding:12px 18px;}
+  body.pannello-mode .pn-brand{flex:1 1 auto;min-width:0;}
+  .pn-burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;flex:none;width:44px;height:44px;padding:0 11px;border:1px solid rgba(217,180,74,.35);border-radius:12px;background:rgba(255,255,255,.04);cursor:pointer;}
+  .pn-burger i{display:block;height:2px;border-radius:2px;background:#D9B44A;transition:transform .25s,opacity .2s;}
+  body.pnm-open .pn-burger i:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  body.pnm-open .pn-burger i:nth-child(2){opacity:0;}
+  body.pnm-open .pn-burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  body.pannello-mode .pn-layout{display:block;max-width:none;}
+  body.pannello-mode .pn-layout .vd-wrap{max-width:none;margin:0;padding:22px 18px 48px;}
+  body.pannello-mode .pn-side{position:fixed;top:0;left:0;bottom:0;right:auto;z-index:1001;width:min(300px,84vw);min-height:0;height:100%;
+    display:flex;flex-direction:column;justify-content:flex-start;gap:2px;overflow-y:auto;overscroll-behavior:contain;
+    padding:22px 14px calc(28px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#1C1218 0%,#24151C 100%);
+    border:0;border-right:1px solid rgba(217,180,74,.25);box-shadow:12px 0 40px rgba(0,0,0,.35);backdrop-filter:none;-webkit-backdrop-filter:none;
+    transform:translateX(-105%);transition:transform .28s ease;visibility:hidden;}
+  body.pnm-open .pn-side{transform:none;visibility:visible;}
+  body.pannello-mode .pn-side::after{display:none;}
+  body.pannello-mode .pn-sg{display:block;}
+  body.pannello-mode .pn-si,body.pannello-mode .pn-si.pn-lock{display:flex;flex:none;flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;min-height:48px;padding:0 14px;border:0;border-radius:12px;background:none;box-shadow:none;color:rgba(255,255,255,.78);white-space:normal;}
+  body.pannello-mode .pn-si.on{background:rgba(217,180,74,.12);color:#fff;}
+  body.pannello-mode .pn-si .pn-on{display:inline-block;margin-left:auto;}
+  body.pannello-mode .pn-si span{font-size:15px;line-height:1.25;}
+  body.pannello-mode .pn-si span::after{content:none;}
+  body.pannello-mode .pn-si.pn-lock span{flex:1;}
+  .pn-scrim{position:fixed;inset:0;z-index:1000;background:rgba(10,6,8,.5);opacity:0;pointer-events:none;transition:opacity .25s;display:block;}
+  body.pnm-open .pn-scrim{opacity:1;pointer-events:auto;}
+  body.pnm-open{overflow:hidden;}
+}
+@media(max-width:1024px) and (min-width:761px){
+  body.pannello-mode .pn-layout .vd-wrap{padding:26px 28px 56px;}
 }
 
 .vd-m-box h3{font:400 26px/1.2 var(--serif);font-style:italic;margin:0 0 14px;color:var(--text);}
@@ -2097,7 +2134,7 @@ body.solid-nav .ham span{background:var(--text)!important;}
 <div class="page" id="pg-vetrine">
   <header class="pn-hd">
     <div class="pn-hd-in">
-      <div class="pn-brand"><a href="#/panoramica" onclick="nav('panoramica', event)" class="pn-logo">First Luxury Queen</a><span class="pn-tag">Pannello di controllo</span></div>
+      <button class="pn-burger" type="button" aria-label="Apri il menu" aria-controls="pnSide" aria-expanded="false" onclick="_pnMenu()"><i></i><i></i><i></i></button><div class="pn-brand"><a href="#/panoramica" onclick="nav('panoramica', event)" class="pn-logo">First Luxury Queen</a><span class="pn-tag">Pannello di controllo</span></div>
       <div class="pn-user">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
         <span id="pnWho">Accesso sicuro</span>
@@ -2107,7 +2144,7 @@ body.solid-nav .ham span{background:var(--text)!important;}
     </div>
   </header>
   <div class="pn-layout">
-    <div class="pn-side" id="pnSide" role="navigation" aria-label="Sezioni del pannello"></div>
+    <div class="pn-side" id="pnSide" role="navigation" aria-label="Sezioni del pannello"></div><div class="pn-scrim" onclick="_pnMenu(false)"></div>
     <div class="vd-wrap" id="vdBody"></div>
   </div>
 </div>
@@ -4171,10 +4208,13 @@ const PN_MODULI = [
   { id:'lista', nome:'Personal Shopper IA', prezzo:'29 €/mese', pack:'Crescita', ic:'M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.8 1-1.1a5.5 5.5 0 000-7.5z',
     desc:'Ogni cliente ha il suo account sul sito: salva i pezzi che gli piacciono e i modelli che cerca. Quando caricate un pezzo che corrisponde, viene avvisato in automatico.',
     voci:['Account cliente con pezzi salvati e modelli cercati','Avviso automatico quando arriva il pezzo giusto','Solo con il consenso del cliente (GDPR)'] },
+  { id:'magazzino', nome:'Inventory Manager IA', prezzo:'49 €/mese', pack:'Essenziale', ic:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
+    desc:'Ogni lunedì vi manda i pezzi online da troppo tempo con lo sconto proposto, nel rispetto della regola sui prezzi barrati, e i pezzi in magazzino non ancora caricati, in ordine di valore.',
+    voci:['Pezzi fermi con sconto proposto','Pezzi da caricare, prima quelli di valore','Basta inserire ogni pezzo nuovo come bozza su Shopify'] },
   { id:'report', nome:'Data Analyst IA', prezzo:'39 €/mese', pack:'Essenziale', ic:'M4 20V10M10 20V4M16 20v-7M22 20H2',
     desc:'Ogni mese un riepilogo chiaro: quanto avete venduto, i pezzi più visti, cosa si vende in fretta e cosa resta fermo.',
     voci:['Vendite e incassi del mese, confrontati con il mese prima','Pezzi più visti e pezzi fermi da troppo tempo','Consigli su cosa mettere in offerta'] },
-  { id:'marketing', nome:'Social Media Manager IA', prezzo:'99 €/mese', pack:'Essenziale', ic:'M4 4h16v12H5.2L4 17.2V4z',
+  { id:'marketing', nome:'Social Media Manager IA', prezzo:'99 €/mese', pack:'Crescita', ic:'M4 4h16v12H5.2L4 17.2V4z',
     desc:'Per ogni nuovo arrivo prepara post e didascalie per Instagram e TikTok, pronti da pubblicare.',
     voci:['12 post al mese con testi e hashtag','Calendario dei contenuti','Avvisi delle live'] },
   { id:'dm', nome:'Customer Care IA', prezzo:'89 €/mese', pack:'Premium', ic:'M4 5h16v11H8l-4 4z',
@@ -4192,7 +4232,15 @@ const PN_MODULI = [
 ];
 function _pnIco(d, sz){ return '<svg width="' + (sz||18) + '" height="' + (sz||18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; }
 const _PN_LOCK = 'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3';
+function _pnMenu(open){
+  const b = document.body, on = open === undefined ? !b.classList.contains('pnm-open') : !!open;
+  b.classList.toggle('pnm-open', on);
+  const btn = document.querySelector('.pn-burger'); if (btn) { btn.setAttribute('aria-expanded', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? 'Chiudi il menu' : 'Apri il menu'); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('pnm-open')) _pnMenu(false); });
+window.addEventListener('resize', () => { if (window.innerWidth > 1024 && document.body.classList.contains('pnm-open')) _pnMenu(false); });
 function _pnSide(page){
+  _pnMenu(false);
   const el = document.getElementById('pnSide'); if (!el) return;
   const it = (pg, label, ic, extra) => '<a class="pn-si' + (page === pg ? ' on' : '') + '" href="#/' + pg + '" onclick="nav(\'' + pg + '\', event)"' + (page === pg ? ' aria-current="page"' : '') + '>' + _pnIco(ic) + '<span data-s="' + label.split(' ')[0] + '">' + label + '</span>' + (extra || '') + '</a>';
   el.innerHTML =
@@ -4206,6 +4254,7 @@ function _pnSide(page){
     it('pacchetti', 'Pacchetti e prezzi', 'M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7C10 3 7 3 7 5s5 2 5 2 5 0 5-2-3-2-5 2');
 }
 function _pnModulo(id){
+  _pnMenu(false);
   const m = PN_MODULI.find(x => x.id === id); if (!m) return;
   _vCloseModal();
   const d = document.createElement('div'); d.id = 'vdModal'; d.className = 'vd-modal';
@@ -4529,26 +4578,26 @@ if (IS_PANNELLO) _pnIdentity();
 // ── PACCHETTI E PREZZI (modificare qui) ──
 const PN_OFFER = { scadenza: '31 gennaio 2027', testo: 'Crescita a 199 € invece di 299 € al mese con l\'annuale, pagabile in 3 rate, e Google Shopping attivato gratis.' };
 const PN_PACKS = [
-  { nome:'Essenziale', sub:'I primi due esperti: social sempre attivi e numeri chiari.', prezzo:79, mensile:0, tempo:'',
-    team:[['SM','Social Media Manager','8 post al mese per Instagram e Facebook, preparati dai vostri pezzi e nel vostro stile'],
-          ['DA','Data Analyst','ogni mese il resoconto: incassi, pezzi più venduti, cosa resta fermo']],
+  { nome:'Essenziale', sub:'I primi due esperti: il negozio sempre sotto controllo.', prezzo:79, mensile:0, tempo:'',
+    team:[['DA','Data Analyst','ogni mese il resoconto: incassi, pezzi più venduti, cosa resta fermo'],
+          ['IM','Inventory Manager','ogni lunedì i pezzi fermi con lo sconto proposto e quelli ancora da caricare, in ordine di valore']],
     base:['Pannello, festività e statistiche: già vostri, inclusi','Recensioni dei clienti sul sito (attivazione inclusa)','Assistenza sul pannello'],
-    nota:'Presi singolarmente: oltre 130 €/mese + 120 € di attivazione, assistenza esclusa' },
-  { nome:'Crescita', sub:'Il team che lavora il catalogo: più pezzi online, in meno tempo, senza doppie vendite.', prezzo:199, mensile:299, best:true, tempo:'<b>Ore risparmiate ogni settimana</b>: schede, foto e pubblicazione su eBay le prepara il team, voi approvate.',
-    team:[['CW','Copywriter','dalla foto scrive titolo e descrizione in italiano e inglese, con i testi per Google. Fino a 40 pezzi al mese'],
+    nota:'Presi singolarmente: 88 €/mese + 120 € di attivazione, assistenza esclusa' },
+  { nome:'Crescita', sub:'Il team che lavora il catalogo: più pezzi online, in meno tempo, senza doppie vendite.', prezzo:199, mensile:299, best:true, tempo:'<b>Ore risparmiate ogni settimana</b>: schede, foto, pubblicazione su eBay e post le prepara il team, voi approvate.',
+    team:[['SM','Social Media Manager','8 post al mese per Instagram e Facebook, preparati dai vostri pezzi e nel vostro stile'],
+          ['CW','Copywriter','dalla foto scrive titolo e descrizione in italiano e inglese, con i testi per Google. Fino a 40 pezzi al mese'],
           ['PE','Photo Editor','sfondo pulito e luce corretta su ogni foto, difetti sempre visibili'],
           ['EM','E-commerce Manager','sito, eBay e Google Shopping allineati: venduto da una parte, tolto ovunque'],
-          ['IM','Inventory Manager','ogni settimana i pezzi fermi con lo sconto proposto e quelli ancora da caricare, in ordine di valore; prezzo consigliato su richiesta'],
           ['PS','Personal Shopper','un account per ogni cliente con la sua lista desideri: lo avvisa quando arriva il pezzo che cerca']],
     base:['Tutto il team di Essenziale'],
-    nota:'Presi singolarmente: 345 €/mese + 310 € di attivazioni · app eBay a vostro carico (gratis fino a 50 ordini al mese)' },
+    nota:'Presi singolarmente: oltre 490 €/mese + 310 € di attivazioni · app eBay a vostro carico (gratis fino a 50 ordini al mese)' },
   { nome:'Premium', sub:'Il team completo: anche clienti, post-vendita e acquisti.', prezzo:399, mensile:549, tempo:'<b>Il risparmio di tempo più grande</b>: oltre al catalogo, anche messaggi dei clienti, spedizioni, resi e newsletter.',
     team:[['CC','Customer Care','chat sul sito 7 giorni su 7 che conosce ogni pezzo; bozze di risposta a DM e WhatsApp'],
           ['AS','After-Sales Specialist','tracking ai clienti, resi in ordine e un fascicolo foto e seriale per ogni pezzo spedito, contro le sostituzioni'],
           ['CR','CRM Manager','newsletter, anteprime e messaggi a chi ha già comprato, solo con il suo consenso'],
           ['BY','Buyer','stima indicativa dalle foto per chi vuole vendervi un pezzo, richieste già ordinate']],
-    base:['Tutto il team di Crescita','Il Social Media Manager raddoppia: 16 post al mese','Una call di 30 minuti al mese'],
-    nota:'Presi singolarmente oltre 650 €/mese · campagne pubblicitarie a parte, se le volete' }
+    base:['Tutto il team di Crescita','Il Social Media Manager raddoppia: 16 post al mese e script per Reel e live','L\'Inventory Manager segue anche i prezzi di mercato su 3–5 brand chiave (dati eBay)','Una call di 30 minuti al mese'],
+    nota:'Presi singolarmente oltre 750 €/mese · campagne pubblicitarie a parte, se le volete' }
 ];
 const PN_EXTRA = [
   ['Campagne Meta e Google', '149 €/mese + budget', 'Pubblicità su Instagram, Facebook e Google creata e ottimizzata, con report mensile. Il budget lo pagate voi direttamente a Meta e Google.'],
@@ -4558,7 +4607,7 @@ const PN_EXTRA = [
 ];
 const PN_SINGOLI = [
   ['Copywriter IA, schede fino a 40 pezzi','149 €/mese','2 settimane'], ['E-commerce Manager IA (sito + eBay)','89 €/mese + app eBay','2–3 settimane'],
-  ['Photo Editor IA (sfondo e luce)','39 €/mese','1 settimana'], ['Data Analyst IA (report mensile)','39 €/mese','1 settimana'],
+  ['Photo Editor IA (sfondo e luce)','39 €/mese','1 settimana'], ['Data Analyst IA (report mensile)','39 €/mese','1 settimana'], ['Inventory Manager IA (pezzi fermi e da caricare)','49 €/mese','1 settimana'],
   ['Social Media Manager IA, 12 post','99 €/mese','1 settimana'], ['Customer Care IA (chat sul sito, DM, WhatsApp)','89 €/mese','3–4 settimane'],
   ['Personal Shopper IA (lista desideri e account cliente)','29 €/mese','2 settimane'], ['Buyer IA (valutatore «Vendi con noi»)','49 €/mese','3–4 settimane'],
   ['CRM Manager IA (newsletter e anteprime)','69 €/mese','2 settimane'], ['After-Sales Specialist IA (tracking, resi)','59 €/mese','3 settimane'], ['Campagne Meta e Google','149 €/mese + budget','2 settimane'],
