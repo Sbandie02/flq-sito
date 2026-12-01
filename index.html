@@ -565,6 +565,20 @@ body.pannello-mode .pn-brand{align-items:center;}body.pannello-mode .pn-logo img
   body.pannello-mode .vd-timeline{overflow-x:auto;}
 }
 
+.vd-ai{margin:4px 0 16px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#FBF4F7,#FFF8EA);border:1px solid rgba(158,74,101,.22);}
+.vd-ai label{display:block;font:300 13px/1.5 var(--sans);color:#6E5560;margin:0 0 8px;}
+.vd-ai label b{font-weight:500;color:#7A3048;}
+.vd-ai label i{font-style:normal;}
+.vd-ai textarea{width:100%;border:1px solid rgba(28,18,24,.14);border-radius:10px;padding:10px 12px;font:400 15px/1.5 var(--sans);resize:vertical;min-height:58px;background:#fff;color:var(--text);}
+.vd-ai textarea:focus{outline:none;border-color:#9E4A65;}
+.vd-ai-row{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap;}
+.vd-ai-row .btn{min-height:40px;padding:0 18px;}
+.vd-ai-msg{flex:1 1 220px;font:400 13px/1.45 var(--sans);color:#6E5560;}
+.vd-ai-msg.ok{color:#1E6B3E;} .vd-ai-msg.ko{color:#B3261E;}
+.vd-ai-msg a{color:#7A3048;text-decoration:underline;}
+.vd-ai-out{display:inline-block;margin-top:4px;color:#7A5200;}
+.vd-ai-hit{box-shadow:0 0 0 3px rgba(217,180,74,.45)!important;transition:box-shadow .3s;}
+
 /* profilo */
 .pn-me{display:inline-flex;align-items:center;gap:10px;text-decoration:none!important;color:inherit!important;font:400 13px/1 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;padding:4px 12px 4px 4px;border-radius:999px;border:1px solid rgba(217,180,74,.3);transition:background .2s,border-color .2s;}
 .pn-me:hover{background:rgba(217,180,74,.1);border-color:#D9B44A;}
@@ -645,7 +659,7 @@ body.pannello-mode #pnWho{color:#fff;}
 .vd-m-err,.vd-m-msg.err{color:#A12A2A;}
 .vd-m-msg.okk{color:#1E6B3E;font-weight:400;}
 .vd-m-msg:empty{display:none;}
-.vd-m-pin{display:block;font:400 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px;}
+.vd-m-pin{display:none!important;display:block;font:400 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px;}
 .vd-m-pin input{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid var(--rose-l);font:400 18px/1 var(--sans);letter-spacing:.3em;box-sizing:border-box;}
 .vd-m-pin input:focus{outline:none;border-color:var(--rose);}
 .vd-actions .btn[disabled]{opacity:.6;cursor:wait;}
@@ -4062,9 +4076,9 @@ function _vAskBuiltin(handle){
   m.addEventListener('click', e => { if (e.target === m) _vCloseModal(); });
   document.body.appendChild(m); document.addEventListener('keydown', _vModalKey);
   const ok = document.getElementById('vdOk'), inp = document.getElementById('vdPin'), msg = document.getElementById('vdMsg');
-  (_vPinGet() ? ok : inp).focus();
+  ok.focus();
   ok.onclick = async () => {
-    const pin = (inp.value || '').trim(); if (!pin) { msg.className = 'vd-m-msg err'; msg.textContent = 'Inserite il PIN.'; return; }
+    const pin = '';
     ok.disabled = true; ok.textContent = 'Un attimo…';
     let res, data = {};
     try { res = await fetch('/pannello/api/vetrina', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'crea', pin, nome: b.nome, campi: c, attiva: true }) }); data = await res.json().catch(() => ({})); }
@@ -4074,7 +4088,7 @@ function _vAskBuiltin(handle){
       msg.textContent = 'Fatto! «' + b.nome + '» ' + (b.inizio > now ? 'andrà online da sola il ' + _vFmt(b.inizio, true) : 'è online') + '.';
       ok.remove(); setTimeout(() => { _vCloseModal(); renderVetrineDashboard(); }, 2200); return;
     }
-    if (res && res.status === 401) { _vPinSet(''); inp.value = ''; inp.focus(); }
+    if (res && res.status === 401) { location.replace('/pannello/accedi'); return; }
     msg.className = 'vd-m-msg err'; msg.textContent = data.error || 'Qualcosa non ha funzionato, riprovate.';
     ok.disabled = false; ok.textContent = 'Sì, pubblica';
   };
@@ -4082,7 +4096,6 @@ function _vAskBuiltin(handle){
 async function _vDoPublish(v, action, okLabel){
   const ok = document.getElementById('vdOk'), inp = document.getElementById('vdPin'), msg = document.getElementById('vdMsg');
   const pin = (inp && inp.value || '').trim();
-  if (!pin) { msg.className = 'vd-m-msg err'; msg.textContent = 'Inserite il PIN.'; inp && inp.focus(); return; }
   ok.disabled = true; ok.textContent = 'Un attimo…'; msg.className = 'vd-m-msg'; msg.textContent = '';
   let res, data = {};
   try {
@@ -4099,7 +4112,7 @@ async function _vDoPublish(v, action, okLabel){
     setTimeout(() => { _vCloseModal(); renderVetrineDashboard(); try { _vDeactivate(); loadVetrina(); } catch(_){} }, 1600);
     return;
   }
-  if (res && res.status === 401) { _vPinSet(''); if (inp) { inp.value = ''; inp.focus(); } }
+  if (res && res.status === 401) { location.replace('/pannello/accedi'); return; }
   if (res && res.status === 404 && !data.error) data.error = 'Funzione di pubblicazione non trovata sul server.';
   msg.className = 'vd-m-msg err'; msg.textContent = data.error || 'Qualcosa non ha funzionato, riprovate.';
   ok.disabled = false; ok.textContent = okLabel;
@@ -4145,6 +4158,7 @@ function _vOpenForm(mode, ref){
   m.innerHTML = '<div class="vd-m-box vd-form-wrap" role="dialog" aria-modal="true" aria-labelledby="vdMTitle"><form class="vd-form" novalidate>' +
     '<h3 id="vdMTitle">' + title + '</h3>' +
     (mode === 'crea' ? '<p class="vd-m-small">' + (bi ? 'Cambiate quello che volete e guardate l\'anteprima a fianco. Si salva <b>in bozza</b>: poi premete Pubblica.' : 'Viene creata <b>in bozza</b>: sul sito non si vede finché non premete Pubblica.') + '</p>' + fld('nome', 'Nome della festività', d.nome, 'es. Natale', 40) : '') +
+    _vAiBox() +
     fld('titolo', 'Titolo in prima pagina', d.titolo) +
     fld('titolo2', 'Seconda riga del titolo', d.titolo2, 'in corsivo rosa') +
     fld('fascia', 'Fascia promo in alto', d.fascia, 'con conto alla rovescia', 120) +
@@ -4184,6 +4198,45 @@ function _vOpenForm(mode, ref){
   };
   (document.getElementById(mode === 'crea' ? 'vf_nome' : 'vf_titolo') || {}).focus?.();
 }
+// ── Assistente IA del modulo festività: scrivete cosa vorreste, compila i campi ──
+function _vAiBox(){
+  return '<div class="vd-ai"><label for="vdAiQ"><b>Scrivete cosa vorreste</b> <i>l\'assistente IA compila i campi, voi controllate l\'anteprima e salvate</i></label>' +
+    '<textarea id="vdAiQ" rows="2" maxlength="600" placeholder="Es. Un Natale più elegante: titolo «Regali che restano per sempre», colori rosso e oro, fino al 6 gennaio"></textarea>' +
+    '<div class="vd-ai-row"><button type="button" class="btn btn-fill" id="vdAiB" onclick="_vAi()">Applica</button><span class="vd-ai-msg" id="vdAiM" role="status"></span></div></div>';
+}
+async function _vAi(){
+  const q = (document.getElementById('vdAiQ') || {}).value || '', b = document.getElementById('vdAiB'), m = document.getElementById('vdAiM');
+  const say = (h, cls) => { m.innerHTML = h; m.className = 'vd-ai-msg ' + (cls || ''); };
+  if (q.trim().length < 3) return say('Scrivete prima cosa vorreste cambiare.', 'ko');
+  const g = id => (document.getElementById('vf_' + id) || {}).value || '';
+  const iso = (dv, tv) => dv ? dv + 'T' + (tv || '00:00') : '';
+  const campi = { nome: g('nome'), titolo: g('titolo'), titolo2: g('titolo2'), fascia: g('fascia'), sezione: g('sezione'), testo: g('testo'), inizio: iso(g('ind'), g('int')), fine: iso(g('fid'), g('fit')), colore: g('colore') };
+  b.disabled = true; b.textContent = 'Un attimo…'; say('');
+  try {
+    const r = await fetch('/pannello/api/assistente', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ richiesta: q, campi }) });
+    if (r.status === 401) { location.replace('/pannello/accedi'); return; }
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) {
+      say(_pnEsc(d.error || 'L\'assistente non è disponibile.') + ' <a href="#" onclick="event.preventDefault();_vAiInoltra()">Mandate la richiesta a Federico</a>', 'ko');
+    } else {
+      const set = (id, v) => { const el = document.getElementById('vf_' + id); if (el && v != null) { el.value = v; el.classList.add('vd-ai-hit'); setTimeout(() => el.classList.remove('vd-ai-hit'), 1600); } };
+      const c = d.campi || {};
+      ['nome','titolo','titolo2','fascia','sezione','testo','colore'].forEach(k => { if (k in c) set(k, c[k]); });
+      if (c.inizio) { set('ind', c.inizio.slice(0, 10)); set('int', c.inizio.slice(11, 16)); }
+      if (c.fine) { set('fid', c.fine.slice(0, 10)); set('fit', c.fine.slice(11, 16)); }
+      const f = document.querySelector('#vdModal form'); if (f) { f.dispatchEvent(new Event('input')); f.dispatchEvent(new Event('change')); }
+      const n = Object.keys(c).length;
+      say((n ? '✓ ' : '') + _pnEsc(d.nota || (n ? 'Campi aggiornati: guardate l\'anteprima.' : 'Nessun campo da cambiare.')) +
+        (d.fuori ? '<br><span class="vd-ai-out">Questo invece lo sistema Federico: ' + _pnEsc(d.fuori) + ' <a href="#" onclick="event.preventDefault();_vAiInoltra()">Inoltra la richiesta</a></span>' : ''), n ? 'ok' : '');
+    }
+  } catch (_) { say('Connessione assente, riprovate.', 'ko'); }
+  b.disabled = false; b.textContent = 'Applica';
+}
+function _vAiInoltra(){
+  const q = (document.getElementById('vdAiQ') || {}).value || '';
+  const t = (document.getElementById('vdMTitle') || {}).textContent || 'Festività';
+  _pnRichiesta(t.replace(/^Modifica «|^Prepara «|»$/g, ''), q);
+}
 function _vFormCampi(){
   const g = id => (document.getElementById('vf_' + id) || {}).value || '';
   return { titolo: g('titolo'), titolo2: g('titolo2'), fascia: g('fascia'), sezione: g('sezione'), testo: g('testo'),
@@ -4201,7 +4254,6 @@ async function _vSaveForm(mode, v){
   const di = _vParseDate(campi.inizio, false), df = _vParseDate(campi.fine, true);
   if (di && df && di >= df) { say('La data di Inizio è dopo la data di Fine.'); return; }
   const pin = (inp && inp.value || '').trim();
-  if (!pin) { say('Inserite il PIN.'); inp && inp.focus(); return; }
   ok.disabled = true; ok.textContent = 'Un attimo…'; msg.textContent = ''; msg.className = 'vd-m-msg';
   let res, data = {};
   try {
@@ -4225,7 +4277,7 @@ async function _vSaveForm(mode, v){
     }
     return;
   }
-  if (res && res.status === 401) { _vPinSet(''); if (inp) { inp.value = ''; inp.focus(); } }
+  if (res && res.status === 401) { location.replace('/pannello/accedi'); return; }
   if (res && res.status === 404 && !data.error) data.error = 'Funzione non trovata sul server.';
   say(data.error || 'Qualcosa non ha funzionato, riprovate.');
   ok.disabled = false; ok.textContent = label;
@@ -4535,7 +4587,6 @@ function _pnPrezzo(handle){
     if (!(a > 0)) return say('Scrivete il prezzo di vendita.');
     if (b > 0 && b <= a) return say('Il prezzo barrato deve essere più alto del prezzo di vendita.');
     if (b > 0 && !C30.checked) return say('Spuntate la conferma sul prezzo più basso degli ultimi 30 giorni.');
-    if (!pin) return say('Inserite il PIN.');
     ok.disabled = true; ok.textContent = 'Un attimo…';
     let res, data = {};
     try { res = await fetch('/pannello/api/vetrina', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'prezzo', pin, id: p.id, prezzo: a, barrato: b > 0 ? b : null, conferma30: b > 0 ? C30.checked : false }) }); data = await res.json().catch(() => ({})); }
@@ -4547,7 +4598,7 @@ function _pnPrezzo(handle){
       msg.className = 'vd-m-msg okk'; msg.textContent = 'Salvato su Shopify. Sul sito si aggiorna in pochi secondi.'; ok.remove();
       setTimeout(() => { _vCloseModal(); if (currentPage === 'catalogo') renderCatalogo(); }, 1500); return;
     }
-    if (res && res.status === 401) { _vPinSet(''); document.getElementById('vdPin').value = ''; }
+    if (res && res.status === 401) { location.replace('/pannello/accedi'); return; }
     say(data.error || 'Qualcosa non ha funzionato, riprovate.'); ok.disabled = false; ok.textContent = 'Salva su Shopify';
   });
 }

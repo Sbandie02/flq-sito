@@ -164,12 +164,9 @@ export async function onRequestPost({ request, env }, fetchFn = fetch) {
   try { body = await request.json(); } catch (_) { return json({ ok: false, error: 'Richiesta non valida' }, 400); }
   const { action, id, pin, nome, campi, attiva, prezzo, barrato, conferma30 } = body || {};
 
-  if (!env.PANNELLO_PIN || String(env.PANNELLO_PIN).length < 6 || !shopHost(env))
+  // Chi arriva qui ha già fatto l'accesso al pannello (functions/_middleware.js): il PIN non serve più.
+  if (!shopHost(env))
     return json({ ok: false, error: 'Pubblicazione non ancora attivata: mancano le impostazioni sul server.' }, 503);
-  if (!safeEqual(pin, env.PANNELLO_PIN)) {
-    await new Promise(r => setTimeout(r, 800)); // rallenta i tentativi a caso
-    return json({ ok: false, error: 'PIN non corretto' }, 401);
-  }
   if (!['pubblica', 'ritira', 'crea', 'salva', 'prezzo'].includes(action)) return json({ ok: false, error: 'Azione non valida' }, 400);
   if (action === 'prezzo') return cambiaPrezzo(env, fetchFn, { id, prezzo, barrato, conferma30 });
   if (action !== 'crea' && !/^gid:\/\/shopify\/Collection\/\d+$/.test(String(id || ''))) return json({ ok: false, error: 'Collezione non valida' }, 400);
