@@ -4171,10 +4171,13 @@ const PN_MODULI = [
   { id:'lista', nome:'Personal Shopper IA', prezzo:'29 €/mese', pack:'Crescita', ic:'M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.8 1-1.1a5.5 5.5 0 000-7.5z',
     desc:'Ogni cliente ha il suo account sul sito: salva i pezzi che gli piacciono e i modelli che cerca. Quando caricate un pezzo che corrisponde, viene avvisato in automatico.',
     voci:['Account cliente con pezzi salvati e modelli cercati','Avviso automatico quando arriva il pezzo giusto','Solo con il consenso del cliente (GDPR)'] },
+  { id:'magazzino', nome:'Inventory Manager IA', prezzo:'49 €/mese', pack:'Essenziale', ic:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
+    desc:'Ogni lunedì vi manda i pezzi online da troppo tempo con lo sconto proposto, nel rispetto della regola sui prezzi barrati, e i pezzi in magazzino non ancora caricati, in ordine di valore.',
+    voci:['Pezzi fermi con sconto proposto','Pezzi da caricare, prima quelli di valore','Basta inserire ogni pezzo nuovo come bozza su Shopify'] },
   { id:'report', nome:'Data Analyst IA', prezzo:'39 €/mese', pack:'Essenziale', ic:'M4 20V10M10 20V4M16 20v-7M22 20H2',
     desc:'Ogni mese un riepilogo chiaro: quanto avete venduto, i pezzi più visti, cosa si vende in fretta e cosa resta fermo.',
     voci:['Vendite e incassi del mese, confrontati con il mese prima','Pezzi più visti e pezzi fermi da troppo tempo','Consigli su cosa mettere in offerta'] },
-  { id:'marketing', nome:'Social Media Manager IA', prezzo:'99 €/mese', pack:'Essenziale', ic:'M4 4h16v12H5.2L4 17.2V4z',
+  { id:'marketing', nome:'Social Media Manager IA', prezzo:'99 €/mese', pack:'Crescita', ic:'M4 4h16v12H5.2L4 17.2V4z',
     desc:'Per ogni nuovo arrivo prepara post e didascalie per Instagram e TikTok, pronti da pubblicare.',
     voci:['12 post al mese con testi e hashtag','Calendario dei contenuti','Avvisi delle live'] },
   { id:'dm', nome:'Customer Care IA', prezzo:'89 €/mese', pack:'Premium', ic:'M4 5h16v11H8l-4 4z',
@@ -4529,26 +4532,26 @@ if (IS_PANNELLO) _pnIdentity();
 // ── PACCHETTI E PREZZI (modificare qui) ──
 const PN_OFFER = { scadenza: '31 gennaio 2027', testo: 'Crescita a 199 € invece di 299 € al mese con l\'annuale, pagabile in 3 rate, e Google Shopping attivato gratis.' };
 const PN_PACKS = [
-  { nome:'Essenziale', sub:'I primi due esperti: social sempre attivi e numeri chiari.', prezzo:79, mensile:0, tempo:'',
-    team:[['SM','Social Media Manager','8 post al mese per Instagram e Facebook, preparati dai vostri pezzi e nel vostro stile'],
-          ['DA','Data Analyst','ogni mese il resoconto: incassi, pezzi più venduti, cosa resta fermo']],
+  { nome:'Essenziale', sub:'I primi due esperti: il negozio sempre sotto controllo.', prezzo:79, mensile:0, tempo:'',
+    team:[['DA','Data Analyst','ogni mese il resoconto: incassi, pezzi più venduti, cosa resta fermo'],
+          ['IM','Inventory Manager','ogni lunedì i pezzi fermi con lo sconto proposto e quelli ancora da caricare, in ordine di valore']],
     base:['Pannello, festività e statistiche: già vostri, inclusi','Recensioni dei clienti sul sito (attivazione inclusa)','Assistenza sul pannello'],
-    nota:'Presi singolarmente: oltre 130 €/mese + 120 € di attivazione, assistenza esclusa' },
-  { nome:'Crescita', sub:'Il team che lavora il catalogo: più pezzi online, in meno tempo, senza doppie vendite.', prezzo:199, mensile:299, best:true, tempo:'<b>Ore risparmiate ogni settimana</b>: schede, foto e pubblicazione su eBay le prepara il team, voi approvate.',
-    team:[['CW','Copywriter','dalla foto scrive titolo e descrizione in italiano e inglese, con i testi per Google. Fino a 40 pezzi al mese'],
+    nota:'Presi singolarmente: 88 €/mese + 120 € di attivazione, assistenza esclusa' },
+  { nome:'Crescita', sub:'Il team che lavora il catalogo: più pezzi online, in meno tempo, senza doppie vendite.', prezzo:199, mensile:299, best:true, tempo:'<b>Ore risparmiate ogni settimana</b>: schede, foto, pubblicazione su eBay e post le prepara il team, voi approvate.',
+    team:[['SM','Social Media Manager','8 post al mese per Instagram e Facebook, preparati dai vostri pezzi e nel vostro stile'],
+          ['CW','Copywriter','dalla foto scrive titolo e descrizione in italiano e inglese, con i testi per Google. Fino a 40 pezzi al mese'],
           ['PE','Photo Editor','sfondo pulito e luce corretta su ogni foto, difetti sempre visibili'],
           ['EM','E-commerce Manager','sito, eBay e Google Shopping allineati: venduto da una parte, tolto ovunque'],
-          ['IM','Inventory Manager','ogni settimana i pezzi fermi con lo sconto proposto e quelli ancora da caricare, in ordine di valore; prezzo consigliato su richiesta'],
           ['PS','Personal Shopper','un account per ogni cliente con la sua lista desideri: lo avvisa quando arriva il pezzo che cerca']],
     base:['Tutto il team di Essenziale'],
-    nota:'Presi singolarmente: 345 €/mese + 310 € di attivazioni · app eBay a vostro carico (gratis fino a 50 ordini al mese)' },
+    nota:'Presi singolarmente: oltre 490 €/mese + 310 € di attivazioni · app eBay a vostro carico (gratis fino a 50 ordini al mese)' },
   { nome:'Premium', sub:'Il team completo: anche clienti, post-vendita e acquisti.', prezzo:399, mensile:549, tempo:'<b>Il risparmio di tempo più grande</b>: oltre al catalogo, anche messaggi dei clienti, spedizioni, resi e newsletter.',
     team:[['CC','Customer Care','chat sul sito 7 giorni su 7 che conosce ogni pezzo; bozze di risposta a DM e WhatsApp'],
           ['AS','After-Sales Specialist','tracking ai clienti, resi in ordine e un fascicolo foto e seriale per ogni pezzo spedito, contro le sostituzioni'],
           ['CR','CRM Manager','newsletter, anteprime e messaggi a chi ha già comprato, solo con il suo consenso'],
           ['BY','Buyer','stima indicativa dalle foto per chi vuole vendervi un pezzo, richieste già ordinate']],
-    base:['Tutto il team di Crescita','Il Social Media Manager raddoppia: 16 post al mese','Una call di 30 minuti al mese'],
-    nota:'Presi singolarmente oltre 650 €/mese · campagne pubblicitarie a parte, se le volete' }
+    base:['Tutto il team di Crescita','Il Social Media Manager raddoppia: 16 post al mese e script per Reel e live','L\'Inventory Manager segue anche i prezzi di mercato su 3–5 brand chiave (dati eBay)','Una call di 30 minuti al mese'],
+    nota:'Presi singolarmente oltre 750 €/mese · campagne pubblicitarie a parte, se le volete' }
 ];
 const PN_EXTRA = [
   ['Campagne Meta e Google', '149 €/mese + budget', 'Pubblicità su Instagram, Facebook e Google creata e ottimizzata, con report mensile. Il budget lo pagate voi direttamente a Meta e Google.'],
@@ -4558,7 +4561,7 @@ const PN_EXTRA = [
 ];
 const PN_SINGOLI = [
   ['Copywriter IA, schede fino a 40 pezzi','149 €/mese','2 settimane'], ['E-commerce Manager IA (sito + eBay)','89 €/mese + app eBay','2–3 settimane'],
-  ['Photo Editor IA (sfondo e luce)','39 €/mese','1 settimana'], ['Data Analyst IA (report mensile)','39 €/mese','1 settimana'],
+  ['Photo Editor IA (sfondo e luce)','39 €/mese','1 settimana'], ['Data Analyst IA (report mensile)','39 €/mese','1 settimana'], ['Inventory Manager IA (pezzi fermi e da caricare)','49 €/mese','1 settimana'],
   ['Social Media Manager IA, 12 post','99 €/mese','1 settimana'], ['Customer Care IA (chat sul sito, DM, WhatsApp)','89 €/mese','3–4 settimane'],
   ['Personal Shopper IA (lista desideri e account cliente)','29 €/mese','2 settimane'], ['Buyer IA (valutatore «Vendi con noi»)','49 €/mese','3–4 settimane'],
   ['CRM Manager IA (newsletter e anteprime)','69 €/mese','2 settimane'], ['After-Sales Specialist IA (tracking, resi)','59 €/mese','3 settimane'], ['Campagne Meta e Google','149 €/mese + budget','2 settimane'],
