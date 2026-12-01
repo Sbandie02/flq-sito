@@ -565,6 +565,41 @@ body.pannello-mode .pn-brand{align-items:center;}body.pannello-mode .pn-logo img
   body.pannello-mode .vd-timeline{overflow-x:auto;}
 }
 
+/* profilo */
+.pn-me{display:inline-flex;align-items:center;gap:10px;text-decoration:none!important;color:inherit!important;font:400 13px/1 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;padding:4px 12px 4px 4px;border-radius:999px;border:1px solid rgba(217,180,74,.3);transition:background .2s,border-color .2s;}
+.pn-me:hover{background:rgba(217,180,74,.1);border-color:#D9B44A;}
+.pn-av{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:500 13px/1 var(--sans);color:#1C1218;background:linear-gradient(135deg,#E6C76A,#C9A23C);}
+body.pannello-mode #pnWho{color:#fff;}
+@media(max-width:760px){.pn-me{padding:3px;border-color:transparent;}}
+.pn-prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start;max-width:1100px;}
+.pn-prof-id{grid-column:1/-1;flex-direction:row!important;align-items:center;gap:18px;flex-wrap:wrap;}
+.pn-prof-av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 30px/1 var(--serif);color:#1C1218;background:linear-gradient(135deg,#E6C76A,#C9A23C);flex:none;}
+.pn-prof-id strong{display:block;font:400 26px/1.2 var(--serif);}
+.pn-prof-id span{display:block;font:300 13.5px/1.6 var(--sans);color:#6E5560;}
+.pn-prof-id b{font-weight:500;color:var(--text);}
+.pn-prof-st{margin:0 0 0 auto;padding:8px 12px;border-radius:999px;font:400 12.5px/1.3 var(--sans);}
+.pn-prof-st.ok{background:#E3F2E8;color:#1E6B3E;} .pn-prof-st.warn{background:#FFF6E5;color:#7A5200;}
+.pn-prof-pwd{grid-row:span 2;}
+.pn-prof form{display:flex;flex-direction:column;gap:12px;}
+.pn-prof .vd-f{display:flex;flex-direction:column;gap:6px;margin:0;}
+.pn-prof .vd-f>span{font:400 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#6E5560;}
+.pn-pw{position:relative;}
+.pn-pw input{width:100%;height:46px;border:1px solid rgba(28,18,24,.14);border-radius:10px;padding:0 84px 0 14px;font:400 15px var(--sans);background:#fff;color:var(--text);}
+.pn-pw input:focus{outline:none;border-color:#9E4A65;}
+.pn-eye{position:absolute;right:6px;top:7px;height:32px;padding:0 10px;border:0;background:none;color:#7A3048;font:400 12px var(--sans);cursor:pointer;}
+.pn-forza{height:6px;border-radius:6px;background:#F3EAEE;overflow:hidden;margin-top:-4px;}
+.pn-forza i{display:block;height:100%;width:0;border-radius:6px;transition:width .2s;}
+.pn-forza i.l0{background:#D9534F;} .pn-forza i.l1{background:#D9B44A;} .pn-forza i.l2{background:#7FB069;} .pn-forza i.l3{background:#2E7D4F;}
+.pn-hint{font:300 12.5px/1.5 var(--sans);color:#6E5560;margin:-4px 0 0;}
+.pn-prof .btn{align-self:flex-start;}
+.pn-prof-msg{min-height:18px;font:400 13px/1.4 var(--sans);margin:0;}
+.pn-prof-msg.ok{color:#1E6B3E;} .pn-prof-msg.ko{color:#B3261E;}
+.pn-prof-off{background:#FFF6E5;color:#7A5200;border-radius:10px;padding:10px 12px;font:400 13px/1.5 var(--sans);margin:0 0 12px;}
+.pn-prof form[inert]{opacity:.5;}
+.pn-prof-sec p,.pn-prof-help p{font:300 14px/1.6 var(--sans);color:var(--text);margin:0 0 12px;}
+.pn-prof-out{display:inline-block;margin-top:12px;font:400 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#7A3048;}
+@media(max-width:900px){.pn-prof{grid-template-columns:1fr;}.pn-prof-pwd{grid-row:auto;}.pn-prof-st{margin:0;}}
+
 /* ── PANNELLO: menu a comparsa (hamburger) sotto i 1024px ── */
 .pn-burger,.pn-scrim,.pn-side-x{display:none;}
 @media(max-width:1024px){
@@ -2136,8 +2171,7 @@ body.solid-nav .ham span{background:var(--text)!important;}
     <div class="pn-hd-in">
       <button class="pn-burger" type="button" aria-label="Apri il menu" aria-controls="pnSide" aria-expanded="false" onclick="_pnMenu()"><i></i><i></i><i></i></button><div class="pn-brand"><a href="#/panoramica" onclick="nav('panoramica', event)" class="pn-logo">First Luxury Queen</a><span class="pn-tag">Pannello di controllo</span></div>
       <div class="pn-user">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
-        <span id="pnWho">Accesso sicuro</span>
+        <a href="#/profilo" class="pn-me" onclick="nav('profilo', event)" title="Il vostro profilo"><span class="pn-av" id="pnAv" aria-hidden="true">·</span><span id="pnWho">Profilo</span></a>
         <a href="/" target="_blank" rel="noopener">Vedi il sito</a>
         <a href="/pannello/esci" id="pnOut" hidden>Esci</a>
       </div>
@@ -4558,6 +4592,80 @@ function _pnLogo(){
 if (IS_PANNELLO) _pnLogo();
 
 // ── PANNELLO: chi è collegato (utente e password, vedi functions/_middleware.js) ──
+// ── PROFILO: dati dell'account, cambio password, sicurezza ──
+function renderProfilo(){
+  const box = document.getElementById('vdBody'); if (!box) return;
+  const me = window._pnMe || {}, nome = window._pnName || '', ut = me.utente || '';
+  const quando = me.cambiata ? new Date(me.cambiata).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const attivo = !!me.profilo;
+  const eye = id => '<button type="button" class="pn-eye" onclick="_pnEye(\'' + id + '\', this)">Mostra</button>';
+  box.innerHTML =
+    '<section class="pn-hello pn-pagehd"><h1>Profilo</h1><p>Le impostazioni del vostro accesso al pannello.</p></section>' +
+    '<div class="pn-prof">' +
+    '<section class="pn-panel pn-prof-id"><div class="pn-prof-av">' + _pnEsc((nome || '?').charAt(0)) + '</div><div><strong>' + _pnEsc(nome || 'Utente') + '</strong>' +
+      '<span>Nome utente: <b>' + _pnEsc(ut || '—') + '</b></span><span>Staff First Luxury Queen</span></div>' +
+      '<p class="pn-prof-st ' + (quando ? 'ok' : 'warn') + '">' + (quando ? 'Password cambiata il ' + quando : 'State usando la password iniziale: vi consigliamo di sceglierne una vostra.') + '</p></section>' +
+    '<section class="pn-panel pn-prof-pwd"><h3>Cambia password</h3>' +
+      (attivo ? '' : '<p class="pn-prof-off">Il cambio password si attiva a breve. Nel frattempo, per cambiarla scrivete a Federico.</p>') +
+      '<form id="pnPwdF" autocomplete="on" onsubmit="_pnPwd(event)"' + (attivo ? '' : ' inert') + '>' +
+        '<input type="text" name="username" autocomplete="username" value="' + _pnEsc(ut) + '" hidden>' +
+        '<label class="vd-f"><span>Password attuale</span><div class="pn-pw"><input id="pnPa" type="password" autocomplete="current-password" required>' + eye('pnPa') + '</div></label>' +
+        '<label class="vd-f"><span>Nuova password</span><div class="pn-pw"><input id="pnPn" type="password" autocomplete="new-password" minlength="10" required oninput="_pnForza()">' + eye('pnPn') + '</div></label>' +
+        '<div class="pn-forza"><i id="pnFz"></i></div><p class="pn-hint" id="pnFzT">Almeno 10 caratteri. Meglio una frase facile da ricordare, per esempio tre parole e un numero.</p>' +
+        '<label class="vd-f"><span>Ripetete la nuova password</span><div class="pn-pw"><input id="pnPr" type="password" autocomplete="new-password" required>' + eye('pnPr') + '</div></label>' +
+        '<button class="btn btn-fill" id="pnPwdB" type="submit">Salva la nuova password</button>' +
+        '<p class="pn-prof-msg" id="pnPwdM" role="status"></p>' +
+      '</form></section>' +
+    '<section class="pn-panel pn-prof-sec"><h3>Sicurezza</h3>' +
+      '<p>Avete usato il pannello su un computer non vostro, o pensate che qualcuno conosca la password? Scollegate tutti gli altri dispositivi: su questo restate dentro.</p>' +
+      '<button class="btn btn-outline" type="button" onclick="_pnEsciOvunque(this)"' + (attivo ? '' : ' disabled') + '>Esci da tutti gli altri dispositivi</button>' +
+      '<p class="pn-prof-msg" id="pnSecM" role="status"></p>' +
+      '<a class="pn-prof-out" href="/pannello/esci">Esci da questo dispositivo</a></section>' +
+    '<section class="pn-panel pn-prof-help"><h3>Password dimenticata?</h3><p>Scrivete a Federico: la ripristina in pochi minuti. Per sicurezza non vi chiederà mai la password via messaggio.</p>' +
+      '<a class="pn-more" href="' + VD_CONTACT + encodeURIComponent('Pannello: password dimenticata') + '">Scrivi a Federico →</a></section>' +
+    '</div>';
+}
+function _pnEye(id, b){ const i = document.getElementById(id); if (!i) return; i.type = i.type === 'password' ? 'text' : 'password'; b.textContent = i.type === 'password' ? 'Mostra' : 'Nascondi'; }
+function _pnForza(){
+  const v = (document.getElementById('pnPn') || {}).value || '';
+  let p = 0; if (v.length >= 10) p++; if (v.length >= 14) p++; if (/[A-Z]/.test(v) && /[a-z]/.test(v)) p++; if (/\d/.test(v)) p++; if (/[^A-Za-z0-9]/.test(v) || v.length >= 18) p++;
+  const lv = v.length < 10 ? 0 : Math.min(3, Math.ceil(p / 1.7));
+  const t = ['Troppo corta: servono almeno 10 caratteri.', 'Accettabile.', 'Buona.', 'Ottima.'][lv];
+  const fz = document.getElementById('pnFz'); if (fz) { fz.style.width = (v ? [18, 45, 72, 100][lv] : 0) + '%'; fz.className = 'l' + lv; }
+  const tt = document.getElementById('pnFzT'); if (tt) tt.textContent = v ? t : 'Almeno 10 caratteri. Meglio una frase facile da ricordare, per esempio tre parole e un numero.';
+}
+async function _pnPwd(ev){
+  ev.preventDefault();
+  const a = document.getElementById('pnPa').value, n = document.getElementById('pnPn').value, r = document.getElementById('pnPr').value;
+  const m = document.getElementById('pnPwdM'), b = document.getElementById('pnPwdB');
+  const say = (t, ok) => { m.textContent = t; m.className = 'pn-prof-msg ' + (ok ? 'ok' : 'ko'); };
+  if (n.length < 10) return say('La nuova password deve avere almeno 10 caratteri.');
+  if (n !== r) return say('Le due nuove password non coincidono.');
+  b.disabled = true; b.textContent = 'Salvataggio…'; m.textContent = '';
+  try {
+    const res = await fetch('/pannello/api/password', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ attuale: a, nuova: n }) });
+    const d = await res.json().catch(() => ({}));
+    if (res.status === 401) { location.replace('/pannello/accedi'); return; }
+    if (res.ok && d.ok) {
+      document.getElementById('pnPwdF').reset(); _pnForza();
+      window._pnMe = Object.assign({}, window._pnMe, { cambiata: Date.now() });
+      say('Fatto: la nuova password è attiva. Gli altri dispositivi dovranno rientrare.', true);
+      const st = document.querySelector('.pn-prof-st'); if (st) { st.className = 'pn-prof-st ok'; st.textContent = 'Password cambiata oggi'; }
+    } else say(d.error || 'Non è stato possibile salvare. Riprovate.');
+  } catch (_) { say('Connessione assente. Riprovate.'); }
+  b.disabled = false; b.textContent = 'Salva la nuova password';
+}
+async function _pnEsciOvunque(b){
+  const m = document.getElementById('pnSecM');
+  b.disabled = true;
+  try {
+    const res = await fetch('/pannello/api/esci-ovunque', { method: 'POST', credentials: 'same-origin' });
+    const d = await res.json().catch(() => ({}));
+    m.textContent = res.ok && d.ok ? 'Fatto: tutti gli altri dispositivi sono stati scollegati.' : (d.error || 'Non è stato possibile. Riprovate.');
+    m.className = 'pn-prof-msg ' + (res.ok && d.ok ? 'ok' : 'ko');
+  } catch (_) { m.textContent = 'Connessione assente. Riprovate.'; m.className = 'pn-prof-msg ko'; }
+  b.disabled = false;
+}
 async function _pnIdentity(){
   if (!IS_PANNELLO || window._pnIdDone) return; window._pnIdDone = true;
   try {
@@ -4567,7 +4675,10 @@ async function _pnIdentity(){
     const d = await r.json(); if (!d || !d.utente) return;
     const nm = String(d.utente).split(/[._-]/)[0].trim();
     window._pnName = nm ? nm.charAt(0).toUpperCase() + nm.slice(1).toLowerCase() : '';
-    const w = document.getElementById('pnWho'); if (w) w.textContent = 'Accesso sicuro · ' + window._pnName;
+    window._pnMe = d;
+    const w = document.getElementById('pnWho'); if (w) w.textContent = window._pnName;
+    const av = document.getElementById('pnAv'); if (av) av.textContent = (window._pnName || '?').charAt(0);
+    if (currentPage === 'profilo') renderProfilo();
     const o = document.getElementById('pnOut'); if (o) o.hidden = false;
     const h = document.querySelector('.pn-hello h1[data-greet]');
     if (h && window._pnName && !h.querySelector('em')) h.insertAdjacentHTML('beforeend', ', <em>' + window._pnName.replace(/[&<>"]/g,'') + '</em>');
@@ -5223,10 +5334,10 @@ function showPage(page) {
   } else if (page === 'spedizioni') {
     document.getElementById('pg-spedizioni').classList.add('active');
     setTimeout(()=>initReveal(), 80);
-  } else if (['vetrine','pacchetti','panoramica','catalogo','statistiche'].includes(page)) {
+  } else if (['vetrine','pacchetti','panoramica','catalogo','statistiche','profilo'].includes(page)) {
     document.getElementById('pg-vetrine').classList.add('active');
     _pnSide(page);
-    if (page === 'pacchetti') renderPacchetti(); else if (page === 'panoramica') renderPanoramica(); else if (page === 'catalogo') renderCatalogo(); else if (page === 'statistiche') renderStatistiche(); else renderVetrineDashboard();
+    if (page === 'pacchetti') renderPacchetti(); else if (page === 'panoramica') renderPanoramica(); else if (page === 'catalogo') renderCatalogo(); else if (page === 'statistiche') renderStatistiche(); else if (page === 'profilo') renderProfilo(); else renderVetrineDashboard();
   } else if (page === 'resi') {
     document.getElementById('pg-resi').classList.add('active');
     setTimeout(()=>initReveal(), 80);
@@ -5582,7 +5693,7 @@ function _handleOf(p){
 }
 
 
-const ROUTE_PAGES = ['panoramica','catalogo','statistiche','vetrine','pacchetti','offerte','home','borse','portafogli','cinture','accessori','scarpe','contatti','vendi','cart','privacy','termini','spedizioni','resi','note-legali','account'];
+const ROUTE_PAGES = ['panoramica','catalogo','statistiche','profilo','vetrine','pacchetti','offerte','home','borse','portafogli','cinture','accessori','scarpe','contatti','vendi','cart','privacy','termini','spedizioni','resi','note-legali','account'];
 
 function _hashFor(page){
   if (page === 'product') { const h = _handleOf(currentProductData); return h ? '#/prodotto/' + h : null; }
@@ -5625,7 +5736,7 @@ function routeFromHash(fromHistory, restoreScroll){
   if (m) { openProductByHandle(decodeURIComponent(m[1]), true, restoreScroll); return; }
   const pm = h.match(/^#\/([a-z-]+)/);
   let page = (pm && ROUTE_PAGES.includes(pm[1])) ? pm[1] : 'home';
-  if (['vetrine','pacchetti','panoramica','catalogo','statistiche'].includes(page) && !IS_PANNELLO) page = 'home';
+  if (['vetrine','pacchetti','panoramica','catalogo','statistiche','profilo'].includes(page) && !IS_PANNELLO) page = 'home';
   if (IS_PANNELLO && !pm && !_VQ.get('anteprima') && !IS_PROVA) page = 'panoramica';
   if (page === currentPage && !fromHistory) return;
   nav(page, null, true, restoreScroll);
