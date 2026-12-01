@@ -7,8 +7,13 @@
 //                              es.  jessica:UnaPasswordLunga;aqeel:AltraPassword;federico:...
 //                              nome utente: lettere minuscole/numeri; password: almeno 10 caratteri
 //   PANNELLO_PIN     (Secret)  già presente: serve anche per firmare la sessione
+//   PANNELLO_KV      (binding KV, facoltativo) Settings → Bindings → KV namespace.
+//                              Serve per il cambio password dal Profilo: la nuova password
+//                              è salvata solo come hash (PBKDF2), mai in chiaro.
+//                              Password dimenticata: cancellare la chiave "u:<utente>" dal KV
+//                              e torna valida quella in PANNELLO_UTENTI.
 // La sessione dura 30 giorni (cookie sicuro, non leggibile da JavaScript).
-// Cambiando una password o il PIN, tutti vengono scollegati.
+// Cambiando la password dal Profilo, gli altri dispositivi vengono scollegati.
 // ─────────────────────────────────────────────────────────────
 const COOKIE = 'flq_pannello';
 const DURATA = 30 * 24 * 3600;
@@ -33,15 +38,41 @@ async function chiave(env) {
   return crypto.subtle.importKey('raw', raw, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
 }
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-export async function firma(env, utente, scad) {
-  const dati = utente + '.' + scad;
+// versione v: quando cambia (nuova password, "esci ovunque") le vecchie sessioni non valgono più
+export async function firma(env, utente, scad, v = 0) {
+  const dati = utente + '.' + scad + (v ? '.' + v : '');
   return dati + '.' + b64u(await crypto.subtle.sign('HMAC', await chiave(env), enc.encode(dati)));
 }
 export async function leggi(env, token) {
-  const p = String(token || '').split('.'); if (p.length !== 3) return null;
-  const [u, scad] = p;
-  if (!/^[a-z0-9_-]{1,32}$/.test(u) || !(Number(scad) > Date.now() / 1000) || !utenti(env)[u]) return null;
-  return safeEq(await firma(env, u, scad), token) ? u : null;
+  const p = String(token || '').split('.'); if (p.length !== 3 && p.length !== 4) return null;
+  const [u, scad] = p; const v = p.length === 4 ? Number(p[2]) : 0;
+  if (!/^[a-z0-9_-]{1,32}$/.test(u) || !(Number(scad) > Date.now() / 1000) || !utenti(env)[u] || !Number.isInteger(v) || v < 0) return null;
+  if (!safeEq(await firma(env, u, scad, v), token)) return null;
+  const rec = await scheda(env, u);
+  return (rec.v || 0) === v ? u : null;
+}
+// ── password personali (KV) ──
+async function scheda(env, u) {
+  if (!env.PANNELLO_KV) return {};
+  try { return (await env.PANNELLO_KV.get('u:' + u, 'json')) || {}; } catch (_) { return {}; }
+}
+async function salvaScheda(env, u, rec) { await env.PANNELLO_KV.put('u:' + u, JSON.stringify(rec)); }
+const da64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const a64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+async function hashPwd(pwd, sale) {
+  const k = await crypto.subtle.importKey('raw', enc.encode(pwd), 'PBKDF2', false, ['deriveBits']);
+  return a64(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: sale, iterations: 100000, hash: 'SHA-256' }, k, 256));
+}
+async function passwordGiusta(env, u, pwd) {
+  const rec = await scheda(env, u);
+  if (rec.h && rec.s) return safeEq(await hashPwd(String(pwd), da64(rec.s)), rec.h);
+  const base = utenti(env)[u];
+  return !!base && safeEq(String(pwd), base);
+}
+function cookieSessione(tok) { return `${COOKIE}=${encodeURIComponent(tok)}; Path=/pannello; Max-Age=${DURATA}; HttpOnly; Secure; SameSite=Strict`; }
+async function nuovaSessione(env, u) {
+  const rec = await scheda(env, u);
+  return cookieSessione(await firma(env, u, Math.floor(Date.now() / 1000) + DURATA, rec.v || 0));
 }
 function cookie(req, nome) {
   const m = (req.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + nome + '=([^;]+)'));
@@ -73,11 +104,9 @@ export async function onRequest(ctx) {
     if (!Object.keys(lista).length) return json({ ok: false, error: 'Accesso non ancora configurato sul server.' }, 503);
     let b = {}; try { b = await request.json(); } catch (_) {}
     const u = String(b.utente || '').trim().toLowerCase();
-    const giusto = lista[u];
-    const ok = safeEq(String(b.password || ''), giusto || '\u0000nessuno');
-    if (!giusto || !ok) { await attesa(1200); return json({ ok: false, error: 'Utente o password non corretti' }, 401); }
-    const tok = await firma(env, u, Math.floor(Date.now() / 1000) + DURATA);
-    return json({ ok: true, utente: u }, 200, { 'set-cookie': `${COOKIE}=${encodeURIComponent(tok)}; Path=/pannello; Max-Age=${DURATA}; HttpOnly; Secure; SameSite=Strict` });
+    const ok = !!lista[u] && await passwordGiusta(env, u, b.password || '');
+    if (!ok) { await attesa(1200); return json({ ok: false, error: 'Utente o password non corretti' }, 401); }
+    return json({ ok: true, utente: u }, 200, { 'set-cookie': await nuovaSessione(env, u) });
   }
   // Esci
   if (path === '/pannello/esci') return vai('/pannello/accedi', { 'set-cookie': `${COOKIE}=; Path=/pannello; Max-Age=0; HttpOnly; Secure; SameSite=Strict` });
@@ -87,7 +116,34 @@ export async function onRequest(ctx) {
     if (path.startsWith('/pannello/api/')) return json({ ok: false, error: 'Sessione scaduta: rientrate nel pannello.' }, 401);
     return vai('/pannello/accedi');
   }
-  if (path === '/pannello/api/io') return json({ ok: true, utente: chi });
+  if (path === '/pannello/api/io') {
+    const rec = await scheda(env, chi);
+    return json({ ok: true, utente: chi, profilo: !!env.PANNELLO_KV, cambiata: rec.t || null });
+  }
+  // Cambio password dal Profilo
+  if (path === '/pannello/api/password') {
+    if (request.method !== 'POST') return json({ ok: false, error: 'Metodo non valido' }, 405);
+    if (!env.PANNELLO_KV) return json({ ok: false, error: 'Il cambio password non è ancora attivo: scrivete a Federico.' }, 503);
+    let b = {}; try { b = await request.json(); } catch (_) {}
+    const nuova = String(b.nuova || '');
+    if (!await passwordGiusta(env, chi, b.attuale || '')) { await attesa(1200); return json({ ok: false, error: 'La password attuale non è corretta.' }, 400); }
+    if (nuova.length < 10) return json({ ok: false, error: 'La nuova password deve avere almeno 10 caratteri.' }, 400);
+    if (nuova.length > 200) return json({ ok: false, error: 'La nuova password è troppo lunga.' }, 400);
+    if (nuova.toLowerCase().includes(chi)) return json({ ok: false, error: 'La password non deve contenere il nome utente.' }, 400);
+    if (nuova === String(b.attuale || '')) return json({ ok: false, error: 'La nuova password deve essere diversa da quella attuale.' }, 400);
+    const rec = await scheda(env, chi);
+    const sale = crypto.getRandomValues(new Uint8Array(16));
+    await salvaScheda(env, chi, { h: await hashPwd(nuova, sale), s: a64(sale), v: (rec.v || 0) + 1, t: Date.now() });
+    return json({ ok: true }, 200, { 'set-cookie': await nuovaSessione(env, chi) });
+  }
+  // Esci da tutti gli altri dispositivi
+  if (path === '/pannello/api/esci-ovunque') {
+    if (request.method !== 'POST') return json({ ok: false, error: 'Metodo non valido' }, 405);
+    if (!env.PANNELLO_KV) return json({ ok: false, error: 'Funzione non ancora attiva: scrivete a Federico.' }, 503);
+    const rec = await scheda(env, chi);
+    await salvaScheda(env, chi, { ...rec, v: (rec.v || 0) + 1 });
+    return json({ ok: true }, 200, { 'set-cookie': await nuovaSessione(env, chi) });
+  }
   return ctx.next();
 }
 
