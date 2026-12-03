@@ -30,4 +30,11 @@ Sito e pannello di First Luxury Queen (lusso usato, Varese). Lavora Federico; cl
 7. **Risultati**: `small-business:ad-manager` · `marketing:performance-report` · `small-business:marketing-monday` / `growth-pulse` · `attribution` e `analytics`.
 8. **Google e IA (GEO)**: `ai-seo` · `marketing:seo-audit` · `small-business:seo-ai-visibility` · `schema`.
 
+9. **Clienti e recensioni**: `small-business:review-reputation` (recensioni Google e Instagram, risposte in bozza) · `small-business:reactivate` (clienti che non comprano da tempo: messaggio solo a chi ha dato il consenso) · `small-business:ticket-deflector` (risposte ai clienti con lo stato dell'ordine Shopify; rimborsi solo con approvazione esplicita).
+10. **Grafica e documenti**: `small-business:brand-style` (marchio FLQ fissato una volta per tutti i documenti) · `anthropic-skills:canvas-design` (locandine e grafiche statiche) · `anthropic-skills:pdf`, `docx`, `xlsx`, `pptx` (proposte A4, report, fogli dei numeri, presentazioni).
+11. **Il lavoro di Federico verso FLQ**: `small-business:proposal-builder` (proposte e preventivi) · `small-business:contract-review` (contratto di servizio e nomina GDPR art. 28: segnala i rischi, non sostituisce un avvocato) · `small-business:invoice-chase` (solleciti delle fatture) · `small-business:monday-brief` e `report-builder` (punto della settimana).
+12. **Costruire**: `anthropic-skills:skill-creator` (nuove skill come `flq-settimana-social`) · `anthropic-skills:webapp-testing` (provare il pannello con Playwright) · `anthropic-skills:mcp-builder` (collegare un'app con API).
+
+Non servono a FLQ: lead-finder, grow-pipeline, speed-to-lead, lead-triage, outreach-composer, grant-rfp-writer, payroll-prep, hiring-screener, job-post-builder, close-month, pay-the-bills, cash-flow-snapshot (sono per vendite B2B, personale e contabilità interna). `small-business:inventory-planner` e `restock` ragionano sui riordini: con pezzi unici di seconda mano non si applicano.
+
 Le skill di `.claude/skills/` sono copie ferme di marketingskills (MIT): provenienza in `.claude/skills/PROVENIENZA-marketingskills.md`.
