@@ -599,11 +599,13 @@ body.pannello-mode .pn-brand{align-items:center;}body.pannello-mode .pn-logo img
 .sm-src{margin:14px 0 0;font:300 12.5px/1.5 var(--sans);color:rgba(255,255,255,.65);}
 .sm-src b{color:#fff;font-weight:500;}
 .sm-funnel{display:flex;flex-direction:column;gap:12px;}
-.sm-f{display:grid;grid-template-columns:150px 1fr 96px;align-items:center;gap:12px;font:300 13px var(--sans);color:rgba(255,255,255,.8);}
+.sm-f{display:grid;grid-template-columns:170px 1fr 96px;align-items:center;gap:12px;font:300 13px var(--sans);color:rgba(255,255,255,.8);}
 .sm-f b{font-weight:500;color:#fff;text-align:right;font-variant-numeric:tabular-nums;}
 .sm-bar{height:12px;border-radius:12px;background:rgba(255,255,255,.08);overflow:hidden;}
 .sm-bar i{display:block;height:100%;width:2%;border-radius:12px;background:linear-gradient(90deg,#9E4A65,#D9B44A);transition:width .6s cubic-bezier(.2,.8,.2,1);}
 .sm-bar.ev i{background:linear-gradient(90deg,#5B6B8C,#9FB4D9);}
+.sm-bar.ig i{background:linear-gradient(90deg,#833AB4,#E1306C,#F77737);}
+.sm-hero a,.sm-steps a{color:#9E4A65;}
 .sm-big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;}
 .sm-big>div{border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.06);border:1px solid rgba(217,180,74,.25);}
 .sm-big span{display:block;font:400 10.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);}
@@ -4393,11 +4395,12 @@ function _pnSide(page){
     it('pacchetti', 'Pacchetti e prezzi', 'M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7C10 3 7 3 7 5s5 2 5 2 5 0 5-2-3-2-5 2');
 }
 // ── SOCIAL MEDIA MANAGER IA: guida alla pubblicità su Instagram + calcolatore dal vivo ──
-const _SM_SCEN = { prudente: { cpc: 1.00, conv: 0.005, nome: 'Prudente' }, medio: { cpc: 0.75, conv: 0.010, nome: 'Medio' }, buono: { cpc: 0.50, conv: 0.015, nome: 'Buono' } };
+const _SM_SCEN = { prudente: { cpc: 1.00, cpm: 9, conv: 0.005, nome: 'Prudente' }, medio: { cpc: 0.75, cpm: 7.4, conv: 0.010, nome: 'Medio' }, buono: { cpc: 0.50, cpm: 6, conv: 0.015, nome: 'Buono' } };
+const _SM_IG = 'https://www.instagram.com/firstluxuryqueen/';
 window._sm = window._sm || { budget: 150, eventi: 4, scen: 'medio', margine: 25, gestione: false, prezzo: 0 };
 async function renderSocial(){
   const box = document.getElementById('vdBody'); if (!box) return;
-  const head = '<section class="pn-hello pn-pagehd sm-hero"><span class="sm-badge">Nuovo · gestione gratuita fino al 31 gennaio</span><h1>Social Media Manager IA</h1><p>La pubblicità su Instagram spiegata passo per passo, quanto potrebbe rendere con il vostro budget, e chi può seguirvi in tutto il percorso.</p></section>';
+  const head = '<section class="pn-hello pn-pagehd sm-hero"><span class="sm-badge">Nuovo · gestione gratuita fino al 31 gennaio</span><h1>Social Media Manager IA</h1><p>La pubblicità su Instagram per <a href="' + _SM_IG + '" target="_blank" rel="noopener">@firstluxuryqueen</a>: come funziona passo per passo, quanto potrebbe rendere con il vostro budget, e chi può seguirvi in tutto il percorso.</p></section>';
   if (!window._pnCatReady) box.innerHTML = head + '<p class="vd-empty">Un attimo, sto leggendo il catalogo…</p>';
   const cat = await _pnCatalogo(); window._pnCatReady = true;
   if (currentPage !== 'social') return;
@@ -4419,18 +4422,18 @@ async function renderSocial(){
       '</div>' +
       '<div class="sm-out" aria-live="polite">' +
         '<div class="sm-funnel">' +
-          '<div class="sm-f"><span>Budget al sito</span><div class="sm-bar"><i id="smF1"></i></div><b id="smO1"></b></div>' +
-          '<div class="sm-f"><span>Visite al sito</span><div class="sm-bar"><i id="smF2"></i></div><b id="smO2"></b></div>' +
-          '<div class="sm-f"><span>Vendite in più</span><div class="sm-bar"><i id="smF3"></i></div><b id="smO3"></b></div>' +
-          '<div class="sm-f"><span>Clic verso gli eventi</span><div class="sm-bar ev"><i id="smF4"></i></div><b id="smO4"></b></div>' +
+          '<div class="sm-f"><span>Volte che i vostri annunci compaiono su Instagram</span><div class="sm-bar ig"><i id="smF0"></i></div><b id="smO0"></b></div>' +
+          '<div class="sm-f"><span>Clic verso gli eventi eBay</span><div class="sm-bar ev"><i id="smF4"></i></div><b id="smO4"></b></div>' +
+          '<div class="sm-f"><span>Visite ai pezzi sul sito</span><div class="sm-bar"><i id="smF2"></i></div><b id="smO2"></b></div>' +
+          '<div class="sm-f"><span>Vendite in più sul sito</span><div class="sm-bar"><i id="smF3"></i></div><b id="smO3"></b></div>' +
         '</div>' +
         '<div class="sm-big"><div><span>Incasso in più al mese</span><strong id="smInc">€ 0</strong></div><div class="sm-net"><span>Guadagno dopo le spese</span><strong id="smNet">€ 0</strong><em id="smRoi"></em></div></div>' +
         '<p class="sm-note" id="smNote"></p>' +
       '</div>' +
-    '</div><p class="sm-disc">Stime da medie di settore, non promesse: costo di una visita da Meta in Italia circa 0,50 € (<a href="https://www.superads.ai/facebook-ads-costs/cpc-cost-per-click/italy/traffic" target="_blank" rel="noopener">Superads</a>), 0,5–1,5% di visite che comprano per pezzi sopra i 1.000 € (<a href="https://firework.com/blog/average-e-commerce-conversion-rate-for-high-ticket-sales" target="_blank" rel="noopener">Firework</a>). Le vendite fatte durante gli eventi eBay non sono contate: Meta non può vederle. Il primo mese sostituisce queste stime con i vostri numeri veri.</p></section>' +
+    '</div><p class="sm-disc">Stime da medie di settore, non promesse: in Italia circa 7 € ogni 1.000 visualizzazioni (<a href="https://www.superads.ai/facebook-ads-costs/cpm-cost-per-mille/italy" target="_blank" rel="noopener">Superads</a>) e circa 0,50 € a clic (<a href="https://www.superads.ai/facebook-ads-costs/cpc-cost-per-click/italy/traffic" target="_blank" rel="noopener">Superads</a>), 0,5–1,5% di visite che comprano per pezzi sopra i 1.000 € (<a href="https://firework.com/blog/average-e-commerce-conversion-rate-for-high-ticket-sales" target="_blank" rel="noopener">Firework</a>). Le vendite fatte durante gli eventi eBay non sono contate: Meta non può vederle. Il primo mese sostituisce queste stime con i vostri numeri veri.</p></section>' +
     '<div class="sm-grid">' +
       '<section class="pn-panel"><h3>Come funziona la pubblicità su Instagram</h3><ol class="sm-steps">' +
-        step(1, 'Profilo professionale', 'Instagram deve essere un account aziendale, collegato alla pagina Facebook in Meta Business Suite.') +
+        step(1, 'Il profilo c\'è già', 'Partiamo da <a href="' + _SM_IG + '" target="_blank" rel="noopener">@firstluxuryqueen</a>. Serve solo che sia un account professionale collegato alla pagina Facebook in Meta Business Suite: lo verifichiamo insieme in 5 minuti.') +
         step(2, 'Account pubblicitario e carta', 'La pubblicità la paga Meta direttamente dalla vostra carta. Decidete voi il tetto: non lo supera mai.') +
         step(3, 'A chi mostrarla', 'Chi ha visto un pezzo sul sito, chi vi segue, chi ama Gucci o Louis Vuitton: ogni pubblico vede l\'annuncio giusto.') +
         step(4, 'Cosa mostrare', 'Un Reel di 15 secondi o una foto con un pezzo forte, il prezzo e «usato, certificato». Mai loghi come se foste rivenditori ufficiali.') +
@@ -4471,14 +4474,14 @@ function _smCalc(first){
   const eur = n => (n < 0 ? '− ' : '') + '€ ' + Math.round(Math.abs(n)).toLocaleString('it-IT');
   const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
   set('smBv', sm.budget + ' €'); set('smEv', sm.eventi + (sm.eventi === 1 ? ' evento' : ' eventi') + ' · ' + be + ' €'); set('smMv', sm.margine + '%');
-  _smCount('smO1', bs, n => Math.round(n) + ' €');
+  _smCount('smO0', sm.budget / sc.cpm * 1000, n => (Math.round(n / 100) * 100).toLocaleString('it-IT'));
   _smCount('smO2', visite, n => Math.round(n).toLocaleString('it-IT'));
   _smCount('smO3', vendite, n => 'circa ' + n.toLocaleString('it-IT', { maximumFractionDigits: 1 }));
   _smCount('smO4', clicEv, n => Math.round(n).toLocaleString('it-IT'));
   _smCount('smInc', incasso, eur);
   _smCount('smNet', netto, eur);
   const w = (id, pct) => { const el = document.getElementById(id); if (el) el.style.width = Math.max(2, Math.min(100, pct)) + '%'; };
-  w('smF1', bs / 600 * 100); w('smF2', visite / 1200 * 100); w('smF3', vendite / 18 * 100); w('smF4', clicEv / 960 * 100);
+  w('smF0', sm.budget / sc.cpm * 1000 / 100000 * 100); w('smF2', visite / 1200 * 100); w('smF3', vendite / 18 * 100); w('smF4', clicEv / 960 * 100);
   const net = document.querySelector('.sm-net'); if (net) net.classList.toggle('neg', netto < 0);
   set('smRoi', sm.budget ? 'ogni euro di pubblicità ne riporta circa ' + ritorno.toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' di incasso' : '');
   const pareggio = sm.prezzo * sm.margine / 100 > 0 ? spese / (sm.prezzo * sm.margine / 100) : 0;
