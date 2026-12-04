@@ -629,7 +629,24 @@ body.pannello-mode .pn-brand{align-items:center;}body.pannello-mode .pn-logo img
 .sm-list b{font-weight:500;}
 .sm-offer .btn{white-space:nowrap;}
 .sm-mail{grid-column:2;font:300 11.5px var(--sans);color:#6E5560;text-align:right;margin-top:-16px;}
-@media(max-width:1100px){.sm-calc-in{grid-template-columns:1fr;}}
+.sm-plan h3,.sm-who h3{margin:0 0 4px;}
+.sm-tl{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:t;}
+.sm-tl li{position:relative;padding:18px 16px 16px;border-radius:14px;background:#FBF8F5;border:1px solid #EADBE1;}
+.sm-tl li::before{content:"";position:absolute;top:-1px;left:16px;right:16px;height:3px;border-radius:0 0 3px 3px;background:#E6D3DA;}
+.sm-tl li.ok::before{background:#5E9C76;} .sm-tl li.now{border-color:#9E4A65;box-shadow:0 6px 22px rgba(158,74,101,.12);} .sm-tl li.now::before{background:linear-gradient(90deg,#9E4A65,#D9B44A);}
+.sm-tl small{display:flex;justify-content:space-between;gap:8px;font:500 10.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#9E4A65;}
+.sm-tl small em{font-style:normal;letter-spacing:.04em;text-transform:none;font-weight:500;padding:2px 8px;border-radius:20px;background:#EEF5F0;color:#3F7A56;}
+.sm-tl li.now small em{background:#F3E7EC;color:#7A3048;} .sm-tl li.next small em{background:#F1EEE8;color:#6E5560;}
+.sm-tl strong{display:block;margin-top:10px;font:400 19px/1.25 var(--serif);color:var(--text);}
+.sm-tl span{display:block;margin-top:6px;font:300 13.5px/1.5 var(--sans);color:#5A4A50;}
+.sm-who{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:16px 0;}
+.sm-cost{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;}
+.sm-cost li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #EFE4E8;font:300 14px/1.4 var(--sans);}
+.sm-cost li b{font-weight:500;white-space:nowrap;text-align:right;}
+.sm-cost li.tot{border-bottom:0;font-weight:500;} .sm-cost li.tot b{font:400 22px/1 var(--serif);color:#9E4A65;}
+.sm-cost small{display:block;font:300 12px/1.4 var(--sans);color:#6E5560;}
+@media(max-width:1100px){.sm-calc-in{grid-template-columns:1fr;}.sm-tl{grid-template-columns:1fr 1fr;}.sm-who{grid-template-columns:1fr;}}
+@media(max-width:560px){.sm-tl{grid-template-columns:1fr;}}
 @media(max-width:900px){.sm-grid{grid-template-columns:1fr;}.sm-offer{grid-template-columns:1fr;}.sm-mail{grid-column:1;text-align:left;margin-top:-12px;}}
 @media(max-width:560px){.sm-f{grid-template-columns:1fr 84px;}.sm-f .sm-bar{grid-column:1/-1;grid-row:2;}.sm-big{grid-template-columns:1fr;}.sm-big strong{font-size:30px;}}
 
@@ -4410,7 +4427,25 @@ async function renderSocial(){
   const sm = window._sm;
   const scen = Object.entries(_SM_SCEN).map(([k, v]) => '<button type="button" class="sm-seg' + (sm.scen === k ? ' on' : '') + '" data-scen="' + k + '" onclick="_smSet(\'scen\', \'' + k + '\')">' + v.nome + '</button>').join('');
   const step = (n, t, d) => '<li><i>' + n + '</i><div><strong>' + t + '</strong><span>' + d + '</span></div></li>';
-  box.innerHTML = head +
+  const fase = (cls, quando, stato, t, d) => '<li class="' + cls + '"><small>' + quando + '<em>' + stato + '</em></small><strong>' + t + '</strong><span>' + d + '</span></li>';
+  const piano =
+    '<section class="pn-panel sm-plan"><h3>Il piano, passo per passo</h3><p class="pn-note" style="margin:0">Cosa vi propone Federico per la pubblicità su Instagram, e a che punto siamo.</p><ol class="sm-tl">' +
+      fase('ok', 'Dicembre', 'Fatto', 'Tutto preparato', 'Questa pagina, il piano delle campagne, i primi testi degli annunci e le grafiche da fare. Nulla è ancora pubblicato.') +
+      fase('now', 'Entro il 9 dicembre', 'Prossimo', 'Videochiamata di 30 minuti', 'Date a Federico l\'accesso da partner su Meta (senza password), scegliete il tetto di spesa, ci dite le date degli eventi eBay.') +
+      fase('next', 'Dicembre e gennaio', 'Gratis', 'Prima campagna', 'Annunci per gli eventi eBay (circa 15 € l\'uno) e «Rivedi il pezzo» sul sito. Voi approvate ogni annuncio prima che esca.') +
+      fase('next', 'Fine gennaio', 'Decidete voi', 'I numeri veri', 'Resoconto con quanto avete speso e cosa ha portato. Se vi conviene si continua da febbraio a 99 € al mese, senza vincolo.') +
+    '</ol></section>' +
+    '<div class="sm-who">' +
+      '<section class="pn-panel"><h3>Cosa fa Federico</h3><ul class="sm-list"><li>Imposta campagne, pubblici e budget</li><li>Scrive i testi e prepara le grafiche</li><li>Controlla i risultati ogni settimana e sposta il budget</li><li>Vi manda tre righe ogni lunedì e il resoconto a fine mese</li></ul></section>' +
+      '<section class="pn-panel"><h3>Cosa fate voi</h3><ul class="sm-list"><li>Le date e i link degli eventi eBay</li><li>Foto e video dei pezzi (anche dal telefono)</li><li>Approvate ogni annuncio prima che esca</li><li>La carta sull\'account pubblicitario, con il vostro tetto</li></ul></section>' +
+      '<section class="pn-panel"><h3>Quanto costa</h3><ul class="sm-cost">' +
+        '<li><span>Pubblicità, pagata a Meta<small>con la vostra carta, il tetto lo decidete voi</small></span><b>100–150 €/mese</b></li>' +
+        '<li><span>Gestione fino al 31 gennaio</span><b>0 €</b></li>' +
+        '<li><span>Gestione da febbraio<small>senza IVA (regime forfettario), disdetta quando volete</small></span><b>99 €/mese</b></li>' +
+        '<li class="tot"><span>Totale da febbraio</span><b>199–249 €</b></li>' +
+      '</ul></section>' +
+    '</div>';
+  box.innerHTML = head + piano +
     '<section class="pn-panel sm-calc"><div class="sm-calc-in">' +
       '<div class="sm-ctrl"><h3>Provate con i vostri numeri</h3>' +
         '<label class="sm-sl"><span>Budget pubblicità al mese <b id="smBv"></b></span><input type="range" min="50" max="600" step="10" value="' + sm.budget + '" oninput="_smSet(\'budget\', +this.value)"></label>' +
