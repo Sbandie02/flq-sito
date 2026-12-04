@@ -1788,6 +1788,15 @@ body.solid-nav .ham span{background:var(--text)!important;}
   .legal-cta-recesso h3{font-size:22px;}
 }
 
+
+/* ── Banner cookie (Meta Pixel solo con consenso) ── */
+.ck-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#1C1218;color:#fff;border:1px solid rgba(217,180,74,.35);border-radius:14px;padding:18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.35);font:300 13.5px/1.55 var(--sans,system-ui,sans-serif);}
+.ck-bar p{margin:0 28px 14px 0;color:rgba(255,255,255,.85);}
+.ck-bar a{color:#E6C76A;}
+.ck-bar .ck-btns{display:flex;gap:10px;}
+.ck-bar button.ck-b{flex:1;min-height:44px;border-radius:10px;border:1px solid #D9B44A;background:transparent;color:#fff;font:500 13px var(--sans,system-ui,sans-serif);letter-spacing:.04em;cursor:pointer;}
+.ck-bar button.ck-b:hover,.ck-bar button.ck-b:focus-visible{background:#D9B44A;color:#1C1218;outline:none;}
+.ck-bar .ck-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:transparent;color:rgba(255,255,255,.7);font-size:22px;line-height:1;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -1838,7 +1847,7 @@ body.solid-nav .ham span{background:var(--text)!important;}
       <li><strong>Dati identificativi:</strong> nome, cognome, indirizzo email, numero di telefono</li>
       <li><strong>Dati di spedizione:</strong> indirizzo postale, città, CAP, paese</li>
       <li><strong>Dati di pagamento:</strong> gestiti integralmente dai nostri provider (Shopify Payments, PayPal) — non memorizziamo dati di carta di credito</li>
-      <li><strong>Dati di navigazione:</strong> indirizzo IP, browser, pagine visitate, prodotti consultati (raccolti tramite cookie tecnici e analitici)</li>
+      <li><strong>Dati di navigazione:</strong> indirizzo IP, browser, pagine visitate, prodotti consultati (raccolti tramite cookie tecnici e, solo con il tuo consenso, tramite il Meta Pixel)</li>
       <li><strong>Dati di acquisto:</strong> storico ordini, prodotti acquistati, preferenze</li>
     </ul>
 
@@ -1848,22 +1857,22 @@ body.solid-nav .ham span{background:var(--text)!important;}
       <li>Esecuzione del contratto di acquisto (spedizione, fatturazione, assistenza)</li>
       <li>Adempimento di obblighi di legge (fiscali, amministrativi)</li>
       <li>Comunicazioni di marketing (solo previo consenso esplicito)</li>
-      <li>Miglioramento dell'esperienza di navigazione (cookie analitici)</li>
+      <li>Pubblicità su Instagram e Facebook a chi ha visitato il sito, e misura dei suoi risultati (Meta Pixel, solo previo consenso)</li>
       <li>Sicurezza del sito e prevenzione frodi</li>
     </ul>
 
     <h2>4. Base giuridica</h2>
-    <p>Il trattamento si fonda sull'<strong>esecuzione del contratto</strong> (art. 6.1.b GDPR) per gli acquisti, sul <strong>consenso</strong> (art. 6.1.a GDPR) per il marketing, e sul <strong>legittimo interesse</strong> (art. 6.1.f GDPR) per la sicurezza del sito.</p>
+    <p>Il trattamento si fonda sull'<strong>esecuzione del contratto</strong> (art. 6.1.b GDPR) per gli acquisti, sul <strong>consenso</strong> (art. 6.1.a GDPR) per il marketing e i cookie pubblicitari, e sul <strong>legittimo interesse</strong> (art. 6.1.f GDPR) per la sicurezza del sito.</p>
 
     <h2>5. Cookie</h2>
-    <p>Il sito utilizza cookie tecnici (necessari al funzionamento) e cookie analitici (Google Analytics, Meta Pixel) per misurare l'utilizzo del sito. Puoi gestire le tue preferenze cookie tramite il banner all'ingresso del sito.</p>
+    <p>Il sito utilizza <strong>cookie tecnici</strong>, necessari al funzionamento (carrello, preferenze), che non richiedono consenso. Solo se lo accetti dal banner, usiamo anche il <strong>Meta Pixel</strong> di Meta Platforms Ireland Ltd: registra le pagine e i prodotti che guardi e gli acquisti, per mostrarti su Instagram e Facebook i pezzi che ti sono piaciuti e per misurare i risultati della pubblicità. Meta tratta questi dati anche come titolare autonomo, secondo la propria informativa (facebook.com/privacy/policy).</p><p>Se rifiuti o chiudi il banner, il Meta Pixel non viene caricato. Ricordiamo la tua scelta per 6 mesi e puoi cambiarla in ogni momento dal link «Preferenze cookie» in fondo a ogni pagina (provvedimento del Garante Privacy del 10 giugno 2021).</p>
 
     <h2>6. Conservazione dei dati</h2>
     <p>Conserviamo i tuoi dati per il tempo strettamente necessario alle finalità descritte:</p>
     <ul>
       <li><strong>Dati di acquisto:</strong> 10 anni (obbligo fiscale)</li>
       <li><strong>Dati di marketing:</strong> fino alla revoca del consenso</li>
-      <li><strong>Dati di navigazione:</strong> 26 mesi per analytics, 90 giorni per dati pixel pubblicitario</li>
+      <li><strong>Dati di navigazione:</strong> fino a 90 giorni per i cookie del Meta Pixel; la scelta sui cookie per 6 mesi</li>
     </ul>
 
     <h2>7. I tuoi diritti</h2>
@@ -1888,7 +1897,7 @@ body.solid-nav .ham span{background:var(--text)!important;}
       <div><img src="https://firstluxuryqueen.com/cdn/shop/files/1773267995524_a4794e9b-f2c8-4a1d-89ff-add726dd0dbb.png?v=1773268197&width=250" alt="First Luxury Queen" style="height:44px;width:auto;object-fit:contain;margin-bottom:6px;display:block;"><span class="ft-logo-tag">second hand luxury</span><p class="ft-tagline">Scegli un acquisto autentico, consapevole, guidato ad un prezzo conveniente.</p></div>
       <div><div class="ft-col-ttl">Collezioni</div><ul class="ft-links"><li><a href="#" onclick="nav('borse')">Borse</a></li><li><a href="#" onclick="nav('portafogli')">Portafogli</a></li></ul></div>
       <div><div class="ft-col-ttl">Supporto</div><ul class="ft-links"><li><a href="#" onclick="nav('contatti')">Contattaci</a></li><li><a href="#" onclick="nav('spedizioni')">Spedizioni</a></li><li><a href="#" onclick="nav('resi')">Resi e rimborsi</a></li><li><a href="#" onclick="event.preventDefault();openRecessoModal();" style="color:#C78A9B;font-weight:500;">Recedi dal contratto</a></li></ul></div>
-      <div><div class="ft-col-ttl">Legale</div><ul class="ft-links"><li><a href="#" onclick="nav('privacy')">Privacy Policy</a></li><li><a href="#" onclick="nav('termini')">Termini</a></li><li><a href="#" onclick="nav('note-legali')">Note legali</a></li></ul></div>
+      <div><div class="ft-col-ttl">Legale</div><ul class="ft-links"><li><a href="#" onclick="nav('privacy')">Privacy Policy</a></li><li><a href="#" onclick="nav('termini')">Termini</a></li><li><a href="#" onclick="nav('note-legali')">Note legali</a></li><li><a href="#" onclick="event.preventDefault();flqCookie(true);">Preferenze cookie</a></li></ul></div>
     </div>
     <div class="ft-bottom"><span class="ft-copy">© 2026 First Luxury Queen · <a class="ft-staff" href="/pannello" rel="nofollow">Area riservata</a></span><div class="ft-socials"><a class="ft-soc" href="https://www.tiktok.com/@firstluxuryqueen" target="_blank"><span>TK</span></a><a class="ft-soc" href="https://www.instagram.com/firstluxuryqueen" target="_blank"><span>IG</span></a></div></div>
   </footer>
@@ -1959,7 +1968,7 @@ body.solid-nav .ham span{background:var(--text)!important;}
       <div><img src="https://firstluxuryqueen.com/cdn/shop/files/1773267995524_a4794e9b-f2c8-4a1d-89ff-add726dd0dbb.png?v=1773268197&width=250" alt="First Luxury Queen" style="height:44px;width:auto;object-fit:contain;margin-bottom:6px;display:block;"><span class="ft-logo-tag">second hand luxury</span><p class="ft-tagline">Scegli un acquisto autentico, consapevole, guidato ad un prezzo conveniente.</p></div>
       <div><div class="ft-col-ttl">Collezioni</div><ul class="ft-links"><li><a href="#" onclick="nav('borse')">Borse</a></li><li><a href="#" onclick="nav('portafogli')">Portafogli</a></li></ul></div>
       <div><div class="ft-col-ttl">Supporto</div><ul class="ft-links"><li><a href="#" onclick="nav('contatti')">Contattaci</a></li><li><a href="#" onclick="nav('spedizioni')">Spedizioni</a></li><li><a href="#" onclick="nav('resi')">Resi e rimborsi</a></li><li><a href="#" onclick="event.preventDefault();openRecessoModal();" style="color:#C78A9B;font-weight:500;">Recedi dal contratto</a></li></ul></div>
-      <div><div class="ft-col-ttl">Legale</div><ul class="ft-links"><li><a href="#" onclick="nav('privacy')">Privacy Policy</a></li><li><a href="#" onclick="nav('termini')">Termini</a></li><li><a href="#" onclick="nav('note-legali')">Note legali</a></li></ul></div>
+      <div><div class="ft-col-ttl">Legale</div><ul class="ft-links"><li><a href="#" onclick="nav('privacy')">Privacy Policy</a></li><li><a href="#" onclick="nav('termini')">Termini</a></li><li><a href="#" onclick="nav('note-legali')">Note legali</a></li><li><a href="#" onclick="event.preventDefault();flqCookie(true);">Preferenze cookie</a></li></ul></div>
     </div>
     <div class="ft-bottom"><span class="ft-copy">© 2026 First Luxury Queen · <a class="ft-staff" href="/pannello" rel="nofollow">Area riservata</a></span><div class="ft-socials"><a class="ft-soc" href="https://www.tiktok.com/@firstluxuryqueen" target="_blank"><span>TK</span></a><a class="ft-soc" href="https://www.instagram.com/firstluxuryqueen" target="_blank"><span>IG</span></a></div></div>
   </footer>
@@ -2172,7 +2181,7 @@ body.solid-nav .ham span{background:var(--text)!important;}
       <div><img src="https://firstluxuryqueen.com/cdn/shop/files/1773267995524_a4794e9b-f2c8-4a1d-89ff-add726dd0dbb.png?v=1773268197&width=250" alt="First Luxury Queen" style="height:44px;width:auto;object-fit:contain;margin-bottom:6px;display:block;"><span class="ft-logo-tag">second hand luxury</span><p class="ft-tagline">Scegli un acquisto autentico, consapevole, guidato ad un prezzo conveniente.</p></div>
       <div><div class="ft-col-ttl">Collezioni</div><ul class="ft-links"><li><a href="#" onclick="nav('borse')">Borse</a></li><li><a href="#" onclick="nav('portafogli')">Portafogli</a></li></ul></div>
       <div><div class="ft-col-ttl">Supporto</div><ul class="ft-links"><li><a href="#" onclick="nav('contatti')">Contattaci</a></li><li><a href="#" onclick="nav('spedizioni')">Spedizioni</a></li><li><a href="#" onclick="nav('resi')">Resi e rimborsi</a></li><li><a href="#" onclick="event.preventDefault();openRecessoModal();" style="color:#C78A9B;font-weight:500;">Recedi dal contratto</a></li></ul></div>
-      <div><div class="ft-col-ttl">Legale</div><ul class="ft-links"><li><a href="#" onclick="nav('privacy')">Privacy Policy</a></li><li><a href="#" onclick="nav('termini')">Termini</a></li><li><a href="#" onclick="nav('note-legali')">Note legali</a></li></ul></div>
+      <div><div class="ft-col-ttl">Legale</div><ul class="ft-links"><li><a href="#" onclick="nav('privacy')">Privacy Policy</a></li><li><a href="#" onclick="nav('termini')">Termini</a></li><li><a href="#" onclick="nav('note-legali')">Note legali</a></li><li><a href="#" onclick="event.preventDefault();flqCookie(true);">Preferenze cookie</a></li></ul></div>
     </div>
     <div class="ft-bottom"><span class="ft-copy">© 2026 First Luxury Queen · <a class="ft-staff" href="/pannello" rel="nofollow">Area riservata</a></span><div class="ft-socials"><a class="ft-soc" href="https://www.tiktok.com/@firstluxuryqueen" target="_blank"><span>TK</span></a><a class="ft-soc" href="https://www.instagram.com/firstluxuryqueen" target="_blank"><span>IG</span></a></div></div>
   </footer>
@@ -2277,7 +2286,7 @@ body.solid-nav .ham span{background:var(--text)!important;}
       <div><img src="https://firstluxuryqueen.com/cdn/shop/files/1773267995524_a4794e9b-f2c8-4a1d-89ff-add726dd0dbb.png?v=1773268197&width=250" alt="First Luxury Queen" style="height:44px;width:auto;object-fit:contain;margin-bottom:6px;display:block;"><span class="ft-logo-tag">second hand luxury</span><p class="ft-tagline">Scegli un acquisto autentico, consapevole, guidato ad un prezzo conveniente.</p></div>
       <div><div class="ft-col-ttl">Collezioni</div><ul class="ft-links"><li><a href="#" onclick="nav('borse')">Borse</a></li><li><a href="#" onclick="nav('portafogli')">Portafogli</a></li><li><a href="#" onclick="nav('cinture')">Cinture</a></li></ul></div>
       <div><div class="ft-col-ttl">Supporto</div><ul class="ft-links"><li><a href="#" onclick="nav('contatti')">Contattaci</a></li><li><a href="#" onclick="nav('spedizioni')">Spedizioni</a></li><li><a href="#" onclick="nav('resi')">Resi e rimborsi</a></li><li><a href="#" onclick="event.preventDefault();openRecessoModal();" style="color:#C78A9B;font-weight:500;">Recedi dal contratto</a></li></ul></div>
-      <div><div class="ft-col-ttl">Legale</div><ul class="ft-links"><li><a href="#" onclick="nav('privacy')">Privacy Policy</a></li><li><a href="#" onclick="nav('termini')">Termini</a></li><li><a href="#" onclick="nav('note-legali')">Note legali</a></li></ul></div>
+      <div><div class="ft-col-ttl">Legale</div><ul class="ft-links"><li><a href="#" onclick="nav('privacy')">Privacy Policy</a></li><li><a href="#" onclick="nav('termini')">Termini</a></li><li><a href="#" onclick="nav('note-legali')">Note legali</a></li><li><a href="#" onclick="event.preventDefault();flqCookie(true);">Preferenze cookie</a></li></ul></div>
     </div>
     <div class="ft-bottom"><span class="ft-copy">© 2026 First Luxury Queen · <a class="ft-staff" href="/pannello" rel="nofollow">Area riservata</a></span><div class="ft-socials"><a class="ft-soc" href="https://www.tiktok.com/@firstluxuryqueen" target="_blank"><span>TK</span></a><a class="ft-soc" href="https://www.instagram.com/firstluxuryqueen" target="_blank"><span>IG</span></a></div></div>
   </footer>
@@ -2773,7 +2782,7 @@ body.solid-nav .ham span{background:var(--text)!important;}
       <div class="rv"><img src="https://firstluxuryqueen.com/cdn/shop/files/1773267995524_a4794e9b-f2c8-4a1d-89ff-add726dd0dbb.png?v=1773268197&width=250" alt="First Luxury Queen" style="height:44px;width:auto;object-fit:contain;margin-bottom:6px;display:block;"><span class="ft-logo-tag">second hand luxury</span><p class="ft-tagline">Scegli se desideri un acquisto autentico, consapevole, guidato ad un prezzo conveniente. Serietà, affidabilità e disponibilità sono i nostri punti di forza.</p></div>
       <div class="rv d1"><div class="ft-col-ttl">Collezioni</div><ul class="ft-links"><li><a href="#" onclick="nav('borse')">Borse</a></li><li><a href="#" onclick="nav('portafogli')">Portafogli</a></li><li><a href="#" onclick="nav('cinture')">Cinture</a></li><li><a href="#" onclick="nav('accessori')">Accessori</a></li><li><a href="#" onclick="nav('scarpe')">Scarpe</a></li></ul></div>
       <div class="rv d2"><div class="ft-col-ttl">Supporto</div><ul class="ft-links"><li><a href="#" onclick="nav('contatti')">Contattaci</a></li><li><a href="#" onclick="nav('vendi')">Vendi con noi</a></li><li><a href="#" onclick="event.preventDefault();nav('spedizioni');">Spedizioni</a></li><li><a href="#" onclick="event.preventDefault();nav('resi');">Resi e rimborsi</a></li><li><a href="#" onclick="event.preventDefault();openRecessoModal();" style="color:#C78A9B;font-weight:500;">Recedi dal contratto</a></li></ul></div>
-      <div class="rv d3"><div class="ft-col-ttl">Legale</div><ul class="ft-links"><li><a href="#" onclick="event.preventDefault();nav('privacy');">Privacy Policy</a></li><li><a href="#" onclick="event.preventDefault();nav('termini');">Termini e condizioni</a></li><li><a href="#" onclick="event.preventDefault();nav('note-legali');">Note legali</a></li></ul></div>
+      <div class="rv d3"><div class="ft-col-ttl">Legale</div><ul class="ft-links"><li><a href="#" onclick="event.preventDefault();nav('privacy');">Privacy Policy</a></li><li><a href="#" onclick="event.preventDefault();nav('termini');">Termini e condizioni</a></li><li><a href="#" onclick="event.preventDefault();nav('note-legali');">Note legali</a></li><li><a href="#" onclick="event.preventDefault();flqCookie(true);">Preferenze cookie</a></li></ul></div>
     </div>
     <div class="ft-bottom"><span class="ft-copy">© 2026 First Luxury Queen — Tutti i diritti riservati · <a class="ft-staff" href="/pannello" rel="nofollow">Area riservata</a></span><div class="ft-socials"><a class="ft-soc" href="https://www.tiktok.com/@firstluxuryqueen" target="_blank"><span>TK</span></a><a class="ft-soc" href="https://www.instagram.com/firstluxuryqueen" target="_blank"><span>IG</span></a><a class="ft-soc" href="https://www.ebay.it/usr/firstluxuryqueen" target="_blank" rel="noopener"><span>EB</span></a></div></div>
   </footer>
@@ -5296,6 +5305,7 @@ function nav(page, e, fromHistory, restoreScroll) {
     }
   }
   if (IS_PANNELLO) { showPage(page); window.scrollTo(0, restoreScroll || 0); const _vb = document.getElementById('vdBody'); if (_vb) _vb.scrollTop = 0; return; }
+  if (page === 'product' && typeof _flqPx !== 'undefined') _flqPx.prodotto(currentProductData);
   const ov = document.getElementById('page-overlay');
   ov.className = 'enter';
   setTimeout(()=>{
@@ -5995,6 +6005,7 @@ function addToCartFromProduct() {
   const priceNum = parseInt((p.price||'0').replace(/[^0-9]/g,'')) || 0;
 
   // Controlla se già nel carrello
+  if (typeof _flqPx !== 'undefined') _flqPx.carrello(p);
   const existing = CART.find(it => it.name === p.name && it.brand === p.brand);
   if (existing) {
     existing.qty = 1; // Pezzo unico: resta sempre 1, non si duplica
@@ -6005,6 +6016,7 @@ function addToCartFromProduct() {
       price: priceNum,
       image: p.image,
       variantId: p.variantId || null,
+      productId: p.id || null,
       condition: p.condition || 'Ottimo stato',
       qty: 1
     });
@@ -6223,8 +6235,10 @@ async function proceedToShopifyCheckout() {
     const errs = data?.cartCreate?.userErrors;
 
     if (url) {
-      // Checkout pronto: vai al pagamento sicuro Shopify
-      window.location.href = url;
+      // Checkout pronto: vai al pagamento sicuro Shopify.
+      // Con il pixel attivo si attende un attimo, così InitiateCheckout parte prima del cambio pagina.
+      const inviato = typeof _flqPx !== 'undefined' && _flqPx.checkout(CART);
+      setTimeout(() => { window.location.href = url; }, inviato ? 300 : 0);
       return;
     }
 
@@ -6659,5 +6673,78 @@ const origShowPage = showPage;
     </svg>
   </span>
 </a>
+<script>
+// ─────────────────────────────────────────────────────────────
+// META PIXEL CON CONSENSO
+// Il pixel si carica solo dopo «Accetta» nel banner (provvedimento del Garante
+// Privacy del 10/06/2021: «Rifiuta» e la X hanno lo stesso effetto e lo stesso peso,
+// la scelta vale 6 mesi e si cambia da «Preferenze cookie» nel piè di pagina).
+// Finché META_PIXEL_ID è vuoto non si carica nulla e il banner non compare.
+//
+// Eventi inviati dal sito: PageView, ViewContent (scheda prodotto), AddToCart,
+// InitiateCheckout. L'acquisto (Purchase) avviene nel checkout Shopify e lo invia
+// il canale «Facebook e Instagram» di Shopify, con la Conversions API: qui non si
+// invia per non contarlo due volte.
+// content_ids devono coincidere con gli ID del catalogo in Commerce Manager
+// (Catalogo → Articoli → «ID contenuto»). Il canale Shopify usa di solito
+// shopify_<PAESE>_<id prodotto>_<id variante>: verificare e, se serve, cambiare
+// META_ID_CATALOGO.
+// ─────────────────────────────────────────────────────────────
+const META_PIXEL_ID = '';
+const META_ID_CATALOGO = (prodottoGid, varianteGid) => 'shopify_IT_' + _flqNum(prodottoGid) + '_' + _flqNum(varianteGid);
+const FLQ_CK_CHIAVE = 'flq_cookie', FLQ_CK_DURATA = 183 * 864e5;
+function _flqNum(g){ return String(g || '').split('/').pop().split('?')[0]; }
+function _flqScelta(){
+  try { const v = JSON.parse(localStorage.getItem(FLQ_CK_CHIAVE) || 'null'); return v && (Date.now() - v.t) < FLQ_CK_DURATA ? v.s : null; } catch (_) { return null; }
+}
+function _flqSalva(s){ try { localStorage.setItem(FLQ_CK_CHIAVE, JSON.stringify({ s: s, t: Date.now() })); } catch (_) {} }
+let _flqPixelOn = false;
+function _flqCaricaPixel(){
+  if (_flqPixelOn || !META_PIXEL_ID) return;
+  _flqPixelOn = true;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', META_PIXEL_ID);
+  fbq('track', 'PageView');
+  if (typeof currentPage !== 'undefined' && currentPage === 'product' && typeof currentProductData !== 'undefined') _flqPx.prodotto(currentProductData);
+}
+function _flqTrack(evento, dati){ if (_flqPixelOn && window.fbq) fbq('track', evento, dati); }
+const _flqPx = {
+  prodotto(p){ if (!p || !p.variantId) return; _flqTrack('ViewContent', { content_ids: [META_ID_CATALOGO(p.id, p.variantId)], content_type: 'product', content_name: p.name, value: p._p || 0, currency: 'EUR' }); },
+  carrello(p){ if (!p || !p.variantId) return; _flqTrack('AddToCart', { content_ids: [META_ID_CATALOGO(p.id, p.variantId)], content_type: 'product', content_name: p.name, value: p._p || 0, currency: 'EUR' }); },
+  checkout(righe){
+    const r = (righe || []).filter(x => x.variantId && x.productId);
+    if (!r.length) return false;
+    _flqTrack('InitiateCheckout', { content_ids: r.map(x => META_ID_CATALOGO(x.productId, x.variantId)), content_type: 'product', num_items: r.length, value: r.reduce((a, x) => a + (x.price || 0) * (x.qty || 1), 0), currency: 'EUR' });
+    return _flqPixelOn;
+  }
+};
+// Mostra il banner. riapri = true quando lo apre il link «Preferenze cookie».
+function flqCookie(riapri){
+  if (typeof IS_PANNELLO !== 'undefined' && IS_PANNELLO) return;
+  document.getElementById('ckBar')?.remove();
+  if (!META_PIXEL_ID && !riapri) return;
+  const bar = document.createElement('div');
+  bar.id = 'ckBar'; bar.className = 'ck-bar'; bar.setAttribute('role', 'dialog'); bar.setAttribute('aria-label', 'Preferenze cookie');
+  if (!META_PIXEL_ID) {
+    bar.innerHTML = '<p>Al momento il sito usa solo cookie tecnici, necessari al funzionamento: non serve il tuo consenso.</p><div class="ck-btns"><button type="button" class="ck-b" data-ck="ok">Ho capito</button></div>';
+  } else {
+    bar.innerHTML = '<button type="button" class="ck-x" data-ck="no" aria-label="Chiudi e rifiuta">&times;</button>' +
+      '<p>Usiamo cookie tecnici per far funzionare il sito. Con il tuo consenso usiamo anche il Meta Pixel, per mostrarti su Instagram e Facebook i pezzi che hai guardato e misurare la nostra pubblicità. <a href="#/privacy" onclick="event.preventDefault();nav(\'privacy\')">Informativa</a></p>' +
+      '<div class="ck-btns"><button type="button" class="ck-b" data-ck="no">Rifiuta</button><button type="button" class="ck-b" data-ck="si">Accetta</button></div>';
+  }
+  bar.addEventListener('click', ev => {
+    const k = ev.target.closest('[data-ck]'); if (!k) return;
+    const v = k.getAttribute('data-ck');
+    if (v === 'si' || v === 'no') { _flqSalva(v); if (v === 'si') _flqCaricaPixel(); else if (_flqPixelOn) { _flqSalva('no'); location.reload(); return; } }
+    bar.remove();
+  });
+  document.body.appendChild(bar);
+}
+(function(){
+  if (typeof IS_PANNELLO !== 'undefined' && IS_PANNELLO) return;
+  const s = _flqScelta();
+  if (s === 'si') _flqCaricaPixel(); else if (s === null) flqCookie(false);
+})();
+</script>
 </body>
 </html>
